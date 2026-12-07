@@ -1,0 +1,40 @@
+{
+    "nav": {
+        "work": "Progetti",
+        "services": "Servizi",
+        "about": "Chi sono",
+        "contact": "Contatti",
+        "cta": "Parliamone",
+        "openMenu": "Apri menu",
+        "closeMenu": "Chiudi menu",
+        "navigation": "Navigazione principale"
+    },
+    "hero": {
+        "availability": "Disponibile per nuovi progetti",
+        "greeting": "Ciao, sono Giacomo.",
+        "headline1": "Good design.",
+        "headline2": "Better code.",
+        "description": "Realizzo siti web moderni e soluzioni digitali personalizzate, combinando design, sviluppo e attenzione ai dettagli.",
+        "primaryCta": "Parliamo del tuo progetto",
+        "secondaryCta": "Esplora i miei lavori"
+    },
+    "theme": {
+        "light": "Attiva tema chiaro",
+        "dark": "Attiva tema scuro"
+    },
+    "language": {
+        "switch": "Passa all'inglese"
+    },
+    "sections": {
+        "work": "Progetti selezionati",
+        "services": "Cosa posso fare per te",
+        "about": "Chi sono",
+        "contact": "Parliamo del tuo progetto"
+    },
+    "common": {
+        "backHome": "Torna alla homepage",
+        "comingSoon": "Sezione in fase di sviluppo",
+        "notFound": "Pagina non trovata",
+        "projectTitle": "Dettagli del progetto"
+    }
+}

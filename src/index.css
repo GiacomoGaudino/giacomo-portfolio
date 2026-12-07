@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter Variable", sans-serif;
 
   --background: #101010;
   --surface: #1c1c1e;
@@ -40,9 +40,9 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
 
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-body: "Inter Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
 }
 
 html {
@@ -90,4 +90,13 @@ button {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+button,
+a {
+  touch-action: manipulation;
 }

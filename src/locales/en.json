@@ -1,0 +1,40 @@
+{
+    "nav": {
+        "work": "Work",
+        "services": "Services",
+        "about": "About",
+        "contact": "Contact",
+        "cta": "Let's talk",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "navigation": "Main navigation"
+    },
+    "hero": {
+        "availability": "Available for new projects",
+        "greeting": "Hey, I'm Giacomo.",
+        "headline1": "Good design.",
+        "headline2": "Better code.",
+        "description": "I build modern websites and custom digital solutions, combining clean design, thoughtful development and attention to detail.",
+        "primaryCta": "Start a project",
+        "secondaryCta": "Explore my work"
+    },
+    "theme": {
+        "light": "Switch to light mode",
+        "dark": "Switch to dark mode"
+    },
+    "language": {
+        "switch": "Switch to Italian"
+    },
+    "sections": {
+        "work": "Selected work",
+        "services": "What I can do for you",
+        "about": "About me",
+        "contact": "Let's talk about your project"
+    },
+    "common": {
+        "backHome": "Back to homepage",
+        "comingSoon": "Section under development",
+        "notFound": "Page not found",
+        "projectTitle": "Project details"
+    }
+}

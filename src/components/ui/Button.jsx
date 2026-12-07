@@ -2,6 +2,8 @@
 import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 
+import MagneticContent from './MagneticContent'
+
 const variants = {
     primary: `
     bg-accent text-accent-foreground
@@ -21,29 +23,47 @@ export default function Button({
     variant = 'primary',
     href,
     icon = false,
+    magnetic = false,
     className = '',
     type = 'button',
     ...props
 }) {
     const classes = `
+    interactive-button
     inline-flex items-center justify-center
     gap-2 rounded-md px-5 py-3
     text-sm font-semibold
-    transition-all duration-300
+    transition-colors duration-300
     ${variants[variant]}
     ${className}
   `
 
-    const content = (
+    const innerContent = (
         <>
             {children}
-            {icon && <ArrowUpRight size={17} aria-hidden="true" />}
+
+            {icon && (
+                <ArrowUpRight
+                    size={17}
+                    aria-hidden="true"
+                />
+            )}
         </>
     )
 
+    const content = magnetic ? (
+        <MagneticContent>
+            {innerContent}
+        </MagneticContent>
+    ) : innerContent
+
     if (href?.startsWith('/')) {
         return (
-            <Link to={href} className={classes} {...props}>
+            <Link
+                to={href}
+                className={classes}
+                {...props}
+            >
                 {content}
             </Link>
         )
@@ -51,14 +71,22 @@ export default function Button({
 
     if (href) {
         return (
-            <a href={href} className={classes} {...props}>
+            <a
+                href={href}
+                className={classes}
+                {...props}
+            >
                 {content}
             </a>
         )
     }
 
     return (
-        <button type={type} className={classes} {...props}>
+        <button
+            type={type}
+            className={classes}
+            {...props}
+        >
             {content}
         </button>
     )

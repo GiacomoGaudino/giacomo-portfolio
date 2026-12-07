@@ -21,21 +21,23 @@ export default function WhatsAppButton() {
             aria-label={t('contact.whatsappLabel')}
             title={t('contact.whatsappLabel')}
             className="
-  fixed bottom-24 right-6 z-40
-  flex h-14 w-14 items-center
-  justify-center rounded-full
-  bg-[#25D366] text-white
-  shadow-lg
-  transition-all duration-300
-  hover:scale-110
-  hover:bg-[#20BA5A]
-  motion-reduce:transition-none
-  motion-reduce:hover:scale-100
-  md:bottom-[104px] md:right-8
-"
+                floating-whatsapp
+                fixed z-40
+                flex items-center justify-center
+                rounded-full
+                bg-[#25D366] text-white
+                shadow-lg
+                transition-all duration-300
+                hover:bg-[#20BA5A]
+                motion-safe:hover:scale-110
+                motion-reduce:transition-none
+            "
         >
             <FaWhatsapp
-                size={28}
+                className="
+                    h-6 w-6
+                    md:h-7 md:w-7
+                "
                 aria-hidden="true"
             />
         </a>

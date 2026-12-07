@@ -1,0 +1,160 @@
+/* ========================================
+   MOTION DESIGN SYSTEM
+   ======================================== */
+
+
+/* ========================================
+   01. FLOATING CONTROL VARIABLES
+   ======================================== */
+
+:root {
+    --floating-size: 48px;
+    --floating-gap: 12px;
+    --floating-offset: 16px;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --floating-size: 56px;
+        --floating-gap: 16px;
+        --floating-offset: 32px;
+    }
+}
+
+
+/* ========================================
+   02. INTERACTIVE BUTTONS
+   ======================================== */
+
+.interactive-button {
+    position: relative;
+    isolation: isolate;
+}
+
+.interactive-button:active {
+    transform: scale(0.98);
+}
+
+
+/* ========================================
+   03. PORTFOLIO IMAGE REVEAL
+   ======================================== */
+
+.project-curtain {
+    transform: scaleX(0);
+    transform-origin: right center;
+}
+
+
+/* ========================================
+   04. ABOUT GEOMETRY
+   ======================================== */
+
+.about-geometry {
+    transform-origin: center;
+
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .about-visual:hover .about-geometry {
+        transform: rotate(12deg) scale(1.06);
+    }
+
+}
+
+
+/* ========================================
+   05. ACCESSIBLE FOCUS INDICATORS
+   ======================================== */
+
+:where(a,
+    button,
+    input,
+    textarea,
+    select):focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   06. TEXT SELECTION
+   ======================================== */
+
+::selection {
+    color: #101010;
+    background: #c6f85d;
+}
+
+
+/* ========================================
+   07. FLOATING CONTACT CONTROLS
+   ======================================== */
+
+.floating-whatsapp,
+.floating-back-to-top {
+    width: var(--floating-size);
+    height: var(--floating-size);
+
+    right: calc(var(--floating-offset) + env(safe-area-inset-right, 0px));
+}
+
+.floating-back-to-top {
+    bottom: calc(var(--floating-offset) + env(safe-area-inset-bottom, 0px));
+}
+
+.floating-whatsapp {
+    bottom: calc(var(--floating-offset) + var(--floating-size) + var(--floating-gap) + env(safe-area-inset-bottom, 0px));
+}
+
+
+/* ========================================
+   08. TOUCH DEVICE REFINEMENTS
+   ======================================== */
+
+@media (hover: none) {
+
+    .floating-whatsapp:hover,
+    .floating-back-to-top:hover {
+        scale: none;
+    }
+
+}
+
+
+/* ========================================
+   09. REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .interactive-button,
+    .about-geometry,
+    .project-card img,
+    .project-visual img,
+    .floating-whatsapp,
+    .floating-back-to-top {
+        transition: none !important;
+    }
+
+    .interactive-button:active,
+    .about-visual:hover .about-geometry,
+    .project-card:hover img,
+    .project-visual:hover img {
+        transform: none !important;
+        scale: none !important;
+    }
+
+    .floating-whatsapp,
+    .floating-back-to-top {
+        translate: none !important;
+        scale: none !important;
+    }
+
+    .project-curtain {
+        transform: scaleX(0) !important;
+    }
+
+}

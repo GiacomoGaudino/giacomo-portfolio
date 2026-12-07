@@ -32,12 +32,16 @@ export default function Projects() {
         media.add(
             '(prefers-reduced-motion: no-preference)',
             () => {
+
+                // Heading animation
+
                 gsap.from('.projects-heading', {
                     y: 30,
                     opacity: 0,
                     duration: 0.8,
                     stagger: 0.12,
                     ease: 'power3.out',
+
                     scrollTrigger: {
                         trigger: '.projects-header',
                         start: 'top 85%',
@@ -45,14 +49,20 @@ export default function Projects() {
                     },
                 })
 
+                // Project card animation
+
                 gsap.utils
-                    .toArray('.project-reveal')
+                    .toArray(
+                        '.project-reveal',
+                        sectionRef.current
+                    )
                     .forEach(card => {
                         gsap.from(card, {
                             y: 50,
                             opacity: 0,
                             duration: 0.9,
                             ease: 'power3.out',
+
                             scrollTrigger: {
                                 trigger: card,
                                 start: 'top 90%',
@@ -60,8 +70,42 @@ export default function Projects() {
                             },
                         })
                     })
+
+                // Cinematic image reveal
+
+                gsap.utils
+                    .toArray(
+                        '.project-visual',
+                        sectionRef.current
+                    )
+                    .forEach(visual => {
+                        const curtain =
+                            visual.querySelector(
+                                '.project-curtain'
+                            )
+
+                        if (!curtain) return
+
+                        gsap.fromTo(
+                            curtain,
+                            {
+                                scaleX: 1,
+                            },
+                            {
+                                scaleX: 0,
+                                duration: 1.1,
+                                ease: 'power4.inOut',
+
+                                scrollTrigger: {
+                                    trigger: visual,
+                                    start: 'top 88%',
+                                    once: true,
+                                },
+                            }
+                        )
+                    })
             },
-            sectionRef
+            sectionRef.current
         )
 
         return () => media.revert()
@@ -74,74 +118,72 @@ export default function Projects() {
             ref={sectionRef}
             id="work"
             className="
-        mx-auto max-w-[1440px]
-        border-t border-border
-        px-6 py-24 md:px-12 lg:py-32
-      "
+                mx-auto max-w-[1440px]
+                border-t border-border
+                px-5 py-16
+                sm:px-6 sm:py-20
+                md:px-10 md:py-24
+                lg:px-12 lg:py-32
+            "
         >
             {/* Section heading */}
 
-            <div className="projects-header mb-16 lg:mb-24">
-
-                <p
-                    className="
-            projects-heading font-mono
-            text-xs uppercase
-            tracking-widest text-accent-text
-          "
-                >
+            <div className="
+                projects-header mb-12
+                sm:mb-16 lg:mb-24
+            ">
+                <p className="
+                    projects-heading font-mono
+                    text-xs uppercase
+                    tracking-widest text-accent-text
+                ">
                     02 / {t('portfolio.label')}
                 </p>
 
-                <div
-                    className="
-            mt-5 flex flex-wrap
-            items-end justify-between gap-6
-          "
-                >
-                    <h2
-                        className="
-              projects-heading font-display
-              text-[clamp(2.8rem,6vw,5.5rem)]
-              font-bold leading-none
-              tracking-tighter
-            "
-                    >
+                <div className="
+                    mt-5 flex flex-wrap
+                    items-end justify-between gap-6
+                ">
+                    <h2 className="
+                        projects-heading font-display
+                        text-[clamp(2.25rem,6vw,5.5rem)]
+                        font-bold leading-none
+                        tracking-tighter
+                    ">
                         {t('portfolio.heading1')}
 
-                        <span className="block text-accent-text">
+                        <span className="
+                            block text-accent-text
+                        ">
                             {t('portfolio.heading2')}
                         </span>
                     </h2>
 
-                    <p
-                        className="
-              projects-heading max-w-sm
-              text-base leading-relaxed
-              text-muted
-            "
-                    >
+                    <p className="
+                        projects-heading max-w-sm
+                        text-base leading-relaxed
+                        text-muted
+                    ">
                         {t('portfolio.description')}
                     </p>
                 </div>
             </div>
 
-            {/* Asymmetric portfolio grid */}
+            {/* Portfolio grid */}
 
-            <div
-                className="
-          grid grid-cols-1 gap-y-16
-          lg:grid-cols-12 lg:gap-x-10
-          lg:gap-y-20
-        "
-            >
+            <div className="
+                grid grid-cols-1 gap-y-12
+                sm:gap-y-16
+                lg:grid-cols-12 lg:gap-x-10
+                lg:gap-y-20
+            ">
                 {featuredProjects.map((project, index) => (
                     <div
                         key={project.slug}
                         className={`
-              project-reveal min-w-0
-              ${layout[index % layout.length]}
-            `}
+                            project-reveal min-w-0
+                            ${layout[index % layout.length]}
+                        `}
                     >
                         <ProjectCard project={project} />
                     </div>
@@ -150,13 +192,12 @@ export default function Projects() {
 
             {/* GitHub link */}
 
-            <div
-                className="
-          mt-20 flex flex-wrap
-          items-center justify-between gap-5
-          border-t border-border pt-8
-        "
-            >
+            <div className="
+                mt-16 flex flex-wrap
+                items-center justify-between gap-5
+                border-t border-border pt-8
+                lg:mt-20
+            ">
                 <p className="text-sm text-muted">
                     {t('portfolio.moreProjects')}
                 </p>
@@ -166,13 +207,16 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="
-            inline-flex items-center gap-3
-            text-sm font-medium
-            transition-colors
-            hover:text-accent-text
-          "
+                        inline-flex items-center gap-3
+                        text-sm font-medium
+                        transition-colors
+                        hover:text-accent-text
+                    "
                 >
-                    <FaGithub size={20} aria-hidden="true" />
+                    <FaGithub
+                        size={20}
+                        aria-hidden="true"
+                    />
 
                     {t('portfolio.github')}
 

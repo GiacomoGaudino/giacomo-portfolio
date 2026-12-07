@@ -141,7 +141,7 @@ export default function Hero() {
               flex-wrap gap-4
             "
                     >
-                        <Button href="/#contact" icon>
+                        <Button href="/#contact" icon magnetic>
                             {t('hero.primaryCta')}
                         </Button>
 

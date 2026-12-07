@@ -19,7 +19,7 @@ export default function ProjectCard({ project }) {
 
                 <div
                     className="
-            relative aspect-[16/10]
+            project-visual relative aspect-[16/10]
             overflow-hidden rounded-lg
           "
                     style={{ backgroundColor: project.color }}
@@ -113,6 +113,14 @@ export default function ProjectCard({ project }) {
                             aria-hidden="true"
                         />
                     </span>
+                    <div
+                        aria-hidden="true"
+                        className="
+    project-curtain pointer-events-none
+    absolute inset-0 z-10
+    origin-right bg-accent
+  "
+                    />
                 </div>
 
                 {/* Project information */}

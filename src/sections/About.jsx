@@ -10,14 +10,16 @@ import { technologyGroups } from '../data/technologies'
 function AboutVisual() {
     return (
         <div className="
-      relative flex aspect-square
-      items-center justify-center
-      overflow-hidden rounded-xl
-      border border-border bg-surface
-    ">
+  about-visual relative flex aspect-square
+  items-center justify-center
+  overflow-hidden rounded-xl
+  border border-border bg-surface
+">
             <svg
                 viewBox="0 0 300 300"
-                className="w-4/5 text-accent-text"
+                className="
+  about-geometry w-4/5 text-accent-text
+"
                 fill="none"
                 aria-hidden="true"
             >

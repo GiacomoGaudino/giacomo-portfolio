@@ -3,12 +3,15 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
+
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
 import Button from '../ui/Button'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
+
+import useActiveSection from '../../hooks/useActiveSection'
 
 gsap.registerPlugin(useGSAP)
 
@@ -20,14 +23,21 @@ const navigation = [
 ]
 
 export default function Navbar() {
+
     const { t } = useTranslation()
     const location = useLocation()
+
+    const activeSection = useActiveSection(
+        location.pathname === '/'
+    )
 
     const [menuOpen, setMenuOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
 
     const menuRef = useRef(null)
     const menuButtonRef = useRef(null)
+
+    // Sticky navbar
 
     useEffect(() => {
         function handleScroll() {
@@ -36,18 +46,57 @@ export default function Navbar() {
 
         handleScroll()
 
-        window.addEventListener('scroll', handleScroll, {
-            passive: true,
-        })
+        window.addEventListener(
+            'scroll',
+            handleScroll,
+            { passive: true }
+        )
 
         return () => {
-            window.removeEventListener('scroll', handleScroll)
+            window.removeEventListener(
+                'scroll',
+                handleScroll
+            )
         }
     }, [])
 
+    // Close menu after navigation
+
     useEffect(() => {
         setMenuOpen(false)
-    }, [location.pathname, location.hash])
+    }, [
+        location.pathname,
+        location.hash,
+        location.key,
+    ])
+
+    // Close mobile menu on desktop resize
+
+    useEffect(() => {
+        const media = window.matchMedia(
+            '(min-width: 1280px)'
+        )
+
+        function handleResize(event) {
+            if (event.matches) {
+                setMenuOpen(false)
+            }
+        }
+
+        media.addEventListener(
+            'change',
+            handleResize
+        )
+
+        return () => {
+            media.removeEventListener(
+                'change',
+                handleResize
+            )
+        }
+    }, [])
+
+    // Close mobile menu with Escape
 
     useEffect(() => {
         if (!menuOpen) return
@@ -59,31 +108,43 @@ export default function Navbar() {
             }
         }
 
-        window.addEventListener('keydown', handleKeyDown)
+        window.addEventListener(
+            'keydown',
+            handleKeyDown
+        )
 
         return () => {
-            window.removeEventListener('keydown', handleKeyDown)
+            window.removeEventListener(
+                'keydown',
+                handleKeyDown
+            )
         }
     }, [menuOpen])
+
+    // Mobile menu animation
 
     useGSAP(() => {
         if (!menuOpen || !menuRef.current) return
 
-        if (
-            window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches
-        ) return
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
 
-        gsap.from('.mobile-menu-item', {
-            opacity: 0,
-            y: 20,
-            duration: 0.4,
-            stagger: 0.07,
-            ease: 'power3.out',
-        })
+        if (reducedMotion) return
+
+        gsap.from(
+            menuRef.current.querySelectorAll(
+                '.mobile-menu-item'
+            ),
+            {
+                opacity: 0,
+                y: 20,
+                duration: 0.4,
+                stagger: 0.07,
+                ease: 'power3.out',
+            }
+        )
     }, {
-        scope: menuRef,
         dependencies: [menuOpen],
         revertOnUpdate: true,
     })
@@ -91,85 +152,163 @@ export default function Navbar() {
     return (
         <header
             className={`
-        sticky top-0 z-50
-        transition-all duration-300
-        ${scrolled
+                sticky top-0 z-50
+                transition-all duration-300
+
+                ${scrolled
                     ? 'border-b border-border bg-background/90 backdrop-blur-xl'
                     : 'border-b border-transparent bg-background'
                 }
-      `}
+            `}
         >
             <nav
                 aria-label={t('nav.navigation')}
                 className="
-          mx-auto flex h-20 max-w-[1440px]
-          items-center justify-between
-          gap-4 px-6 md:px-12
-        "
+                    mx-auto flex h-20
+                    max-w-[1440px]
+                    items-center justify-between
+                    gap-2 px-4
+                    sm:gap-4 sm:px-6
+                    md:px-12
+                "
             >
-                {/* Temporary brand */}
+
+                {/* Brand */}
 
                 <Link
                     to="/"
                     className="
-            font-display text-2xl
-            font-bold tracking-tighter
-          "
+                        shrink-0 font-display
+                        text-xl font-bold
+                        tracking-tighter
+                        sm:text-2xl
+                    "
                 >
                     giacomo<span className="text-accent-text">.</span>
                 </Link>
 
                 {/* Desktop navigation */}
 
-                <div className="hidden items-center gap-8 lg:flex">
-                    {navigation.map(({ key, href }) => (
-                        <Link
-                            key={key}
-                            to={href}
-                            className="
-                text-sm font-medium text-muted
-                transition-colors hover:text-foreground
-              "
-                        >
-                            {t(`nav.${key}`)}
-                        </Link>
-                    ))}
+                <div
+                    className="
+                        hidden items-center
+                        gap-8 xl:flex
+                    "
+                >
+                    {navigation.map(({ key, href }) => {
+                        const sectionId =
+                            href.split('#')[1]
+
+                        const isActive =
+                            activeSection === sectionId
+
+                        return (
+                            <Link
+                                key={key}
+                                to={href}
+                                aria-current={
+                                    isActive
+                                        ? 'location'
+                                        : undefined
+                                }
+                                className={`
+                                    relative whitespace-nowrap
+                                    py-2 text-sm font-medium
+                                    transition-colors duration-300
+
+                                    ${isActive
+                                        ? 'text-accent-text'
+                                        : 'text-muted hover:text-foreground'
+                                    }
+                                `}
+                            >
+                                {t(`nav.${key}`)}
+
+                                <span
+                                    aria-hidden="true"
+                                    className={`
+                                        absolute inset-x-0
+                                        bottom-0 h-0.5
+                                        origin-left rounded-full
+                                        bg-accent-text
+                                        transition-transform
+                                        duration-300
+
+                                        ${isActive
+                                            ? 'scale-x-100'
+                                            : 'scale-x-0'
+                                        }
+                                    `}
+                                />
+                            </Link>
+                        )
+                    })}
                 </div>
 
-                {/* Controls */}
+                {/* Navigation controls */}
 
-                <div className="flex items-center gap-2 md:gap-4">
+                <div
+                    className="
+                        flex shrink-0 items-center
+                        gap-1 sm:gap-2 md:gap-4
+                    "
+                >
                     <LanguageToggle />
+
                     <ThemeToggle />
+
+                    {/* Desktop CTA */}
 
                     <Button
                         href="/#contact"
                         icon
-                        className="hidden lg:inline-flex"
+                        magnetic
+                        className="
+                            hidden xl:inline-flex
+                            whitespace-nowrap
+                        "
                     >
                         {t('nav.cta')}
                     </Button>
 
+                    {/* Mobile menu toggle */}
+
                     <button
                         ref={menuButtonRef}
                         type="button"
-                        onClick={() => setMenuOpen(!menuOpen)}
+                        onClick={() =>
+                            setMenuOpen(previous => !previous)
+                        }
                         aria-expanded={menuOpen}
-                        aria-controls="mobile-menu"
+                        aria-controls={
+                            menuOpen ? 'mobile-menu' : undefined
+                        }
                         aria-label={t(
-                            menuOpen ? 'nav.closeMenu' : 'nav.openMenu'
+                            menuOpen
+                                ? 'nav.closeMenu'
+                                : 'nav.openMenu'
                         )}
                         className="
-              flex h-10 w-10 items-center
-              justify-center lg:hidden
-            "
+                            flex h-10 w-10
+                            items-center justify-center
+                            xl:hidden
+                        "
                     >
-                        {menuOpen
-                            ? <X size={24} aria-hidden="true" />
-                            : <Menu size={24} aria-hidden="true" />
-                        }
+                        {menuOpen ? (
+                            <X
+                                size={24}
+                                aria-hidden="true"
+                            />
+                        ) : (
+                            <Menu
+                                size={24}
+                                aria-hidden="true"
+                            />
+                        )}
                     </button>
+
                 </div>
+
             </nav>
 
             {/* Mobile navigation */}
@@ -179,40 +318,86 @@ export default function Navbar() {
                     id="mobile-menu"
                     ref={menuRef}
                     className="
-            absolute inset-x-0 top-full
-            border-b border-border bg-background
-            px-6 py-6 shadow-xl lg:hidden
-          "
+                        absolute inset-x-0 top-full
+                        max-h-[calc(100dvh-80px)]
+                        overflow-y-auto
+                        border-b border-border
+                        bg-background
+                        px-5 py-6 shadow-xl
+                        sm:px-6 xl:hidden
+                    "
                 >
                     {[
                         ...navigation,
-                        { key: 'contact', href: '/#contact' },
-                    ].map(({ key, href }, index) => (
-                        <Link
-                            key={key}
-                            to={href}
-                            onClick={() => setMenuOpen(false)}
-                            className="
-                mobile-menu-item
-                flex items-center justify-between
-                border-b border-border py-5
-                font-display text-2xl font-medium
-                hover:text-accent-text
-              "
-                        >
-                            <span className="flex items-center gap-4">
-                                <span className="font-mono text-xs text-muted">
-                                    0{index + 1}
+                        {
+                            key: 'contact',
+                            href: '/#contact',
+                        },
+                    ].map(({ key, href }, index) => {
+
+                        const sectionId =
+                            href.split('#')[1]
+
+                        const isActive =
+                            activeSection === sectionId
+
+                        return (
+                            <Link
+                                key={key}
+                                to={href}
+                                onClick={() =>
+                                    setMenuOpen(false)
+                                }
+                                aria-current={
+                                    isActive
+                                        ? 'location'
+                                        : undefined
+                                }
+                                className={`
+                                    mobile-menu-item
+                                    flex items-center
+                                    justify-between gap-4
+                                    border-b border-border
+                                    py-5 font-display
+                                    text-xl font-medium
+                                    sm:text-2xl
+                                    hover:text-accent-text
+
+                                    ${isActive
+                                        ? 'text-accent-text'
+                                        : 'text-foreground'
+                                    }
+                                `}
+                            >
+                                <span
+                                    className="
+                                        flex items-center gap-4
+                                    "
+                                >
+                                    <span
+                                        className="
+                                            font-mono text-xs
+                                            text-muted
+                                        "
+                                    >
+                                        {String(index + 1)
+                                            .padStart(2, '0')}
+                                    </span>
+
+                                    {t(`nav.${key}`)}
                                 </span>
 
-                                {t(`nav.${key}`)}
-                            </span>
-
-                            <ArrowUpRight size={20} aria-hidden="true" />
-                        </Link>
-                    ))}
+                                <ArrowUpRight
+                                    size={20}
+                                    className="shrink-0"
+                                    aria-hidden="true"
+                                />
+                            </Link>
+                        )
+                    })}
                 </div>
             )}
+
         </header>
     )
 }

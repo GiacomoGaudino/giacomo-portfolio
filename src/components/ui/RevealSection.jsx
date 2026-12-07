@@ -20,13 +20,17 @@ export default function RevealSection({
             '(prefers-reduced-motion: no-preference)',
             () => {
                 gsap.utils
-                    .toArray('.section-reveal', sectionRef.current)
+                    .toArray(
+                        '.section-reveal',
+                        sectionRef.current
+                    )
                     .forEach(element => {
                         gsap.from(element, {
                             opacity: 0,
                             y: 30,
                             duration: 0.8,
                             ease: 'power3.out',
+
                             scrollTrigger: {
                                 trigger: element,
                                 start: 'top 90%',
@@ -35,7 +39,7 @@ export default function RevealSection({
                         })
                     })
             },
-            sectionRef
+            sectionRef.current
         )
 
         return () => media.revert()
@@ -48,11 +52,14 @@ export default function RevealSection({
             id={id}
             ref={sectionRef}
             className={`
-        mx-auto max-w-[1440px]
-        border-t border-border
-        px-6 py-24 md:px-12 lg:py-32
-        ${className}
-      `}
+                mx-auto max-w-[1440px]
+                border-t border-border
+                px-5 py-16
+                sm:px-6 sm:py-20
+                md:px-10 md:py-24
+                lg:px-12 lg:py-32
+                ${className}
+            `}
         >
             {children}
         </section>

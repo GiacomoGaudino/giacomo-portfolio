@@ -1,19 +1,23 @@
 
-import { useState, useEffect } from 'react'
-import { ArrowUp } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ArrowUp } from 'lucide-react'
+
+const RADIUS = 25
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export default function BackToTop() {
-    const { t } = useTranslation()
+    const { i18n } = useTranslation()
 
     const [visible, setVisible] = useState(false)
     const [progress, setProgress] = useState(0)
 
-    const radius = 26
-    const circumference = 2 * Math.PI * radius
+    const label = i18n.resolvedLanguage === 'it'
+        ? 'Torna in alto'
+        : 'Back to top'
 
     useEffect(() => {
-        let frame = null
+        let frameId = null
 
         function updateScroll() {
             const scrollTop = window.scrollY
@@ -22,45 +26,63 @@ export default function BackToTop() {
                 document.documentElement.scrollHeight -
                 window.innerHeight
 
-            const percentage = scrollHeight > 0
-                ? (scrollTop / scrollHeight) * 100
-                : 0
+            const scrollProgress =
+                scrollHeight > 0
+                    ? scrollTop / scrollHeight
+                    : 0
 
             setVisible(scrollTop > 400)
 
             setProgress(
-                Math.min(100, Math.max(0, percentage))
+                Math.max(
+                    0,
+                    Math.min(1, scrollProgress)
+                )
             )
         }
 
         function handleScroll() {
-            if (frame !== null) return
+            if (frameId !== null) return
 
-            frame = requestAnimationFrame(() => {
+            frameId = requestAnimationFrame(() => {
                 updateScroll()
-                frame = null
+                frameId = null
             })
         }
 
-        updateScroll()
+        window.addEventListener(
+            'scroll',
+            handleScroll,
+            { passive: true }
+        )
 
-        window.addEventListener('scroll', handleScroll, {
-            passive: true,
-        })
+        window.addEventListener(
+            'resize',
+            handleScroll
+        )
 
-        window.addEventListener('resize', handleScroll)
+        const observer =
+            new ResizeObserver(handleScroll)
 
-        const observer = new ResizeObserver(handleScroll)
         observer.observe(document.body)
 
+        handleScroll()
+
         return () => {
-            window.removeEventListener('scroll', handleScroll)
-            window.removeEventListener('resize', handleScroll)
+            window.removeEventListener(
+                'scroll',
+                handleScroll
+            )
+
+            window.removeEventListener(
+                'resize',
+                handleScroll
+            )
 
             observer.disconnect()
 
-            if (frame !== null) {
-                cancelAnimationFrame(frame)
+            if (frameId !== null) {
+                cancelAnimationFrame(frameId)
             }
         }
     }, [])
@@ -72,7 +94,9 @@ export default function BackToTop() {
 
         window.scrollTo({
             top: 0,
-            behavior: reducedMotion ? 'instant' : 'smooth',
+            behavior: reducedMotion
+                ? 'instant'
+                : 'smooth',
         })
     }
 
@@ -80,54 +104,77 @@ export default function BackToTop() {
         <button
             type="button"
             onClick={scrollToTop}
-            aria-label={t('common.backToTop')}
-            title={t('common.backToTop')}
+            aria-label={label}
+            title={label}
             aria-hidden={!visible}
             tabIndex={visible ? 0 : -1}
+            disabled={!visible}
             className={`
-        fixed bottom-6 right-6 z-40
-        flex h-14 w-14 items-center justify-center
-        rounded-full bg-surface
-        text-accent-text shadow-lg
-        transition-all duration-300
-        hover:scale-110
-        md:bottom-8 md:right-8
-        ${visible
+                floating-back-to-top
+                fixed z-40
+                flex items-center justify-center
+                rounded-full
+                border border-border
+                bg-surface text-accent-text
+                shadow-lg
+                transition-all duration-300
+                hover:border-accent-text
+                motion-safe:hover:scale-105
+                motion-reduce:transition-none
+
+                ${visible
                     ? 'translate-y-0 opacity-100'
                     : 'pointer-events-none translate-y-4 opacity-0'
                 }
-      `}
+            `}
         >
+            {/* Scroll progress indicator */}
+
             <svg
                 viewBox="0 0 56 56"
-                className="absolute inset-0 h-full w-full -rotate-90"
+                className="
+                    pointer-events-none
+                    absolute inset-0
+                    h-full w-full
+                "
                 aria-hidden="true"
             >
                 <circle
                     cx="28"
                     cy="28"
-                    r={radius}
+                    r={RADIUS}
                     fill="none"
                     stroke="var(--border)"
-                    strokeWidth="2"
+                    strokeWidth="1.5"
                 />
 
                 <circle
                     cx="28"
                     cy="28"
-                    r={radius}
+                    r={RADIUS}
                     fill="none"
                     stroke="var(--accent-text)"
                     strokeWidth="2"
                     strokeLinecap="round"
-                    strokeDasharray={circumference}
+                    strokeDasharray={CIRCUMFERENCE}
                     strokeDashoffset={
-                        circumference * (1 - progress / 100)
+                        CIRCUMFERENCE * (1 - progress)
                     }
+                    transform="rotate(-90 28 28)"
                 />
             </svg>
 
-            <ArrowUp size={22} aria-hidden="true" />
+            {/* Arrow icon */}
+
+            <ArrowUp
+                className="
+                    relative z-10
+                    h-5 w-5
+                    md:h-6 md:w-6
+                "
+                strokeWidth={2}
+                aria-hidden="true"
+            />
         </button>
     )
 }

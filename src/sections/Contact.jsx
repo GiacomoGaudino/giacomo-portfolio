@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
@@ -63,6 +62,29 @@ export default function Contact() {
     const whatsappUrl = getWhatsAppUrl(
         t('contact.whatsappMessage')
     )
+
+    // Hide floating controls while the inquiry form is in view on phones.
+    useEffect(() => {
+        const formElement = document.getElementById('contact-form')
+        if (!formElement) return
+
+        const media = window.matchMedia('(max-width: 639px)')
+        let inView = false
+        function sync() {
+            document.body.toggleAttribute('data-contact-form-visible', media.matches && inView)
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting
+            sync()
+        }, { rootMargin: '-15% 0px -15% 0px', threshold: 0 })
+        observer.observe(formElement)
+        media.addEventListener('change', sync)
+        return () => {
+            observer.disconnect()
+            media.removeEventListener('change', sync)
+            document.body.removeAttribute('data-contact-form-visible')
+        }
+    }, [])
 
     // Automatically select the requested service
 
@@ -177,7 +199,7 @@ export default function Contact() {
             />
 
             <div className="
-                grid items-start gap-12
+                grid items-start gap-8 sm:gap-12
                 lg:grid-cols-12 lg:gap-16
             ">
 
@@ -390,13 +412,13 @@ export default function Contact() {
 
                         <form
                             onSubmit={handleSubmit}
-                            className="space-y-8"
+                            className="space-y-6 sm:space-y-8"
                             aria-busy={isSending}
                         >
 
                             <fieldset
                                 disabled={isSending}
-                                className="min-w-0 space-y-8"
+                                className="min-w-0 space-y-6 sm:space-y-8"
                             >
 
                                 {/* Personal details */}
@@ -482,13 +504,12 @@ export default function Contact() {
                                     </legend>
 
                                     <div className="
-                                        grid gap-2
-                                        sm:grid-cols-2
+                                        grid grid-cols-2 gap-2
                                     ">
                                         {serviceIds.map(id => (
                                             <label
                                                 key={id}
-                                                className="cursor-pointer"
+                                                className={`min-w-0 cursor-pointer ${id === 'other' ? 'col-span-2 sm:col-span-1' : ''}`}
                                             >
 
                                                 <input
@@ -513,8 +534,8 @@ export default function Contact() {
                                                     justify-between
                                                     gap-2 rounded-md
                                                     border border-border
-                                                    px-4 py-3
-                                                    text-sm text-muted
+                                                    min-h-11 px-2.5 py-3 sm:px-4
+                                                    break-words text-sm text-muted
                                                     transition-colors
                                                     hover:border-accent-text
                                                     peer-checked:border-accent-text
@@ -659,7 +680,7 @@ export default function Contact() {
                                             )
                                         }
                                         className="
-                                            mt-1 h-4 w-4
+                                            mt-1 h-5 w-5 sm:h-4 sm:w-4
                                             shrink-0
                                             accent-[#C6F85D]
                                         "

@@ -1,4 +1,3 @@
-
 import {
     lazy,
     Suspense,
@@ -15,6 +14,8 @@ import { useGSAP } from '@gsap/react'
 
 import Button from '../components/ui/Button'
 
+import '../styles/mobile.css'
+
 gsap.registerPlugin(useGSAP)
 
 const DigitalMatter = lazy(
@@ -28,11 +29,12 @@ function MatterPlaceholder() {
             aria-hidden="true"
         >
             <div className="
+                matter-placeholder-canvas
                 relative aspect-square
                 w-full overflow-hidden
             " />
 
-            <div className="h-9" />
+            <div className="matter-placeholder-controls h-9" />
 
             <div className="mt-4 h-[15px]" />
         </div>
@@ -155,6 +157,7 @@ export default function Hero() {
             "
         >
             <div className="
+                hero-composition
                 grid items-center gap-10
                 lg:grid-cols-12 lg:gap-4
             ">
@@ -162,10 +165,12 @@ export default function Hero() {
                 {/* Hero content */}
 
                 <div className="
+                    hero-content
                     relative z-10 min-w-0
                     lg:col-span-7
                 ">
                     <div className="
+                        hero-availability
                         hero-decoration mb-8
                         flex items-center gap-3
                     ">
@@ -187,12 +192,14 @@ export default function Hero() {
                     </div>
 
                     <p className="
+                        hero-greeting
                         mb-4 text-xl text-muted
                     ">
                         {t('hero.greeting')}
                     </p>
 
                     <h1 className="
+                        hero-headline
                         font-display
                         text-[clamp(3rem,6.5vw,7.5rem)]
                         font-bold leading-[0.98]
@@ -210,6 +217,7 @@ export default function Hero() {
                     </h1>
 
                     <p className="
+                        hero-description
                         mt-8 max-w-lg text-lg
                         leading-relaxed text-muted
                     ">
@@ -217,6 +225,7 @@ export default function Hero() {
                     </p>
 
                     <div className="
+                        hero-actions
                         mt-10 flex flex-wrap gap-4
                     ">
                         <Button
@@ -244,6 +253,7 @@ export default function Hero() {
                 {/* Digital Matter */}
 
                 <div className="
+                    hero-matter
                     mx-auto w-full max-w-[520px]
                     min-w-0 lg:col-span-5
                 ">
@@ -254,6 +264,7 @@ export default function Hero() {
             {/* Hero signature */}
 
             <div className="
+                hero-signature
                 hero-decoration mt-12
                 flex flex-wrap items-center
                 justify-between gap-4

@@ -1,18 +1,9 @@
-/* ========================================
-   MOTION DESIGN SYSTEM
-   ======================================== */
-
-
-/* ========================================
-   01. FLOATING CONTROL VARIABLES
-   ======================================== */
-
+/* MOTION DESIGN SYSTEM */
 :root {
     --floating-size: 48px;
     --floating-gap: 12px;
     --floating-offset: 16px;
 }
-
 @media (min-width: 768px) {
     :root {
         --floating-size: 56px;
@@ -20,141 +11,81 @@
         --floating-offset: 32px;
     }
 }
-
-
-/* ========================================
-   02. INTERACTIVE BUTTONS
-   ======================================== */
-
-.interactive-button {
-    position: relative;
-    isolation: isolate;
-}
-
-.interactive-button:active {
-    transform: scale(0.98);
-}
-
-
-/* ========================================
-   03. PORTFOLIO IMAGE REVEAL
-   ======================================== */
-
-.project-curtain {
-    transform: scaleX(0);
-    transform-origin: right center;
-}
-
-
-/* ========================================
-   04. ABOUT GEOMETRY
-   ======================================== */
-
+.interactive-button { position: relative; isolation: isolate; }
+.interactive-button:active { transform: scale(0.98); }
+.project-curtain { transform: scaleX(0); transform-origin: right center; }
 .about-geometry {
     transform-origin: center;
-
     transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 @media (hover: hover) and (pointer: fine) {
-
-    .about-visual:hover .about-geometry {
-        transform: rotate(12deg) scale(1.06);
-    }
-
+    .about-visual:hover .about-geometry { transform: rotate(12deg) scale(1.06); }
 }
-
-
-/* ========================================
-   05. ACCESSIBLE FOCUS INDICATORS
-   ======================================== */
-
-:where(a,
-    button,
-    input,
-    textarea,
-    select):focus-visible {
+:where(a, button, input, textarea, select):focus-visible {
     outline: 2px solid var(--accent-text);
     outline-offset: 4px;
 }
-
-
-/* ========================================
-   06. TEXT SELECTION
-   ======================================== */
-
-::selection {
-    color: #101010;
-    background: #c6f85d;
-}
-
-
-/* ========================================
-   07. FLOATING CONTACT CONTROLS
-   ======================================== */
-
-.floating-whatsapp,
-.floating-back-to-top {
+::selection { color: #101010; background: #c6f85d; }
+.floating-whatsapp, .floating-back-to-top {
     width: var(--floating-size);
     height: var(--floating-size);
-
     right: calc(var(--floating-offset) + env(safe-area-inset-right, 0px));
 }
-
 .floating-back-to-top {
     bottom: calc(var(--floating-offset) + env(safe-area-inset-bottom, 0px));
 }
-
 .floating-whatsapp {
     bottom: calc(var(--floating-offset) + var(--floating-size) + var(--floating-gap) + env(safe-area-inset-bottom, 0px));
 }
-
-
-/* ========================================
-   08. TOUCH DEVICE REFINEMENTS
-   ======================================== */
-
 @media (hover: none) {
-
-    .floating-whatsapp:hover,
-    .floating-back-to-top:hover {
-        scale: none;
-    }
-
+    .floating-whatsapp:hover, .floating-back-to-top:hover { scale: none; }
 }
-
-
-/* ========================================
-   09. REDUCED MOTION
-   ======================================== */
-
+/* Sprint 10.1 V2: overrides only for smartphones. */
+@media (max-width: 639px) {
+    :root {
+        --floating-size: 44px;
+        --floating-gap: 8px;
+        --floating-offset: 12px;
+    }
+    body[data-contact-form-visible] .floating-whatsapp:not(:focus),
+    body[data-contact-form-visible] .floating-back-to-top:not(:focus) {
+        visibility: hidden;
+        pointer-events: none;
+    }
+    #about > .grid > .section-reveal > p:first-child {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+    #process .process-step-number,
+    #process .process-step-icon svg {
+        color: var(--section-text, var(--sand-text));
+    }
+    #process .process-step-icon {
+        border-color: var(--section-text, var(--sand-text));
+    }
+    #hero .hero-matter button {
+        font-size: 11px;
+    }
+    #hero .hero-matter .aspect-square {
+        aspect-ratio: 4 / 3;
+    }
+    #hero .hero-matter .matter-placeholder-controls {
+        min-height: 44px;
+    }
+    #faq .faq-mobile-cta > * { width: 100%; }
+    #faq .faq-mobile-cta a { width: 100%; justify-content: center; min-height: 48px; }
+    #services button .font-mono { font-size: 12px; }
+}
+@media (max-width: 359px) {
+    #hero .hero-matter button { font-size: 10px; }
+}
 @media (prefers-reduced-motion: reduce) {
-
-    .interactive-button,
-    .about-geometry,
-    .project-card img,
-    .project-visual img,
-    .floating-whatsapp,
-    .floating-back-to-top {
-        transition: none !important;
+    .interactive-button, .about-geometry, .project-card img, .project-visual img,
+    .floating-whatsapp, .floating-back-to-top { transition: none !important; }
+    .interactive-button:active, .about-visual:hover .about-geometry,
+    .project-card:hover img, .project-visual:hover img {
+        transform: none !important; scale: none !important;
     }
-
-    .interactive-button:active,
-    .about-visual:hover .about-geometry,
-    .project-card:hover img,
-    .project-visual:hover img {
-        transform: none !important;
-        scale: none !important;
-    }
-
-    .floating-whatsapp,
-    .floating-back-to-top {
-        translate: none !important;
-        scale: none !important;
-    }
-
-    .project-curtain {
-        transform: scaleX(0) !important;
-    }
-
+    .floating-whatsapp, .floating-back-to-top { translate: none !important; scale: none !important; }
+    .project-curtain { transform: scaleX(0) !important; }
 }

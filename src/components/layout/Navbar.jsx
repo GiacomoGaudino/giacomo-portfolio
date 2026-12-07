@@ -1,4 +1,3 @@
-
 import { removeLanguagePrefix } from '../../utils/localizedPath'
 
 import { useState, useEffect, useRef } from 'react'
@@ -272,7 +271,7 @@ export default function Navbar() {
                 <div
                     className="
                         flex shrink-0 items-center
-                        gap-1 sm:gap-2 md:gap-4
+                        gap-3 sm:gap-2 md:gap-4
                     "
                 >
                     <LanguageToggle />
@@ -281,17 +280,18 @@ export default function Navbar() {
 
                     {/* Desktop CTA */}
 
+                    <div className="hidden xl:block">
                     <Button
                         href="/#contact-form"
                         icon
                         magnetic
                         className="
-                            hidden xl:inline-flex
                             whitespace-nowrap
                         "
                     >
                         {t('nav.cta')}
                     </Button>
+                    </div>
 
                     {/* Mobile menu toggle */}
 
@@ -311,7 +311,7 @@ export default function Navbar() {
                                 : 'nav.openMenu'
                         )}
                         className="
-                            flex h-10 w-10
+                            flex h-11 w-11 sm:h-10 sm:w-10
                             items-center justify-center
                             xl:hidden
                         "

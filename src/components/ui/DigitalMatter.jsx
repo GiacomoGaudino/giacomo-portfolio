@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -183,6 +182,8 @@ export default function DigitalMatter() {
                 rotationCache
             )
 
+            const compact = window.innerWidth < 640
+
             for (const particle of particles) {
 
                 getShapePosition(
@@ -228,13 +229,13 @@ export default function DigitalMatter() {
                     1,
                     Math.max(
                         0.1,
-                        0.15 +
-                        (projected.depth + 1) * 0.35
+                        (compact ? 0.24 : 0.15) +
+                        (projected.depth + 1) * (compact ? 0.43 : 0.35)
                     )
                 )
 
                 const size =
-                    0.5 + projected.scale * 0.9
+                    (compact ? 0.65 : 0.5) + projected.scale * (compact ? 1.05 : 0.9)
 
                 context.globalAlpha = opacity
 

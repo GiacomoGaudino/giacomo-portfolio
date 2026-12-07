@@ -1,6 +1,6 @@
-
 import { useTranslation } from 'react-i18next'
 import { useRef } from 'react'
+
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -70,6 +70,7 @@ export default function Process() {
             <div
                 ref={gridRef}
                 className="
+                    process-timeline
                     grid grid-cols-1 gap-4
                     sm:grid-cols-2 xl:grid-cols-4
                 "
@@ -91,6 +92,7 @@ export default function Process() {
                             flex items-center justify-between
                         ">
                             <span className="
+                                process-step-number
                                 font-display text-5xl
                                 font-bold tracking-tighter
                                 text-accent-text
@@ -98,20 +100,28 @@ export default function Process() {
                                 {String(index + 1).padStart(2, '0')}
                             </span>
 
-                            <Icon
-                                size={28}
-                                strokeWidth={1.5}
-                                className="
-                                    text-accent-text
-                                    transition-transform duration-300
-                                    group-hover:-translate-y-1
-                                "
-                                aria-hidden="true"
-                            />
+                            <span className="
+                                process-step-icon
+                                inline-flex
+                            ">
+                                <Icon
+                                    size={28}
+                                    strokeWidth={1.5}
+                                    className="
+                                        text-accent-text
+                                        transition-transform
+                                        duration-300
+                                        group-hover:-translate-y-1
+                                    "
+                                    aria-hidden="true"
+                                />
+                            </span>
                         </div>
 
-                        <div className="mt-auto pt-12">
-
+                        <div className="
+                            process-step-content
+                            mt-auto pt-12
+                        ">
                             <h3 className="
                                 font-display text-2xl
                                 font-bold tracking-tight
@@ -125,7 +135,6 @@ export default function Process() {
                             ">
                                 {t(`process.steps.${id}.description`)}
                             </p>
-
                         </div>
                     </article>
                 ))}

@@ -1,18 +1,9 @@
 
-import { useState } from 'react'
+import { useTheme } from './context/ThemeContext'
 import { ArrowUpRight, Moon, Sun } from 'lucide-react'
 
 function App() {
-  const [theme, setTheme] = useState('dark')
-
-  function toggleTheme() {
-    const nextTheme = theme === 'dark'
-      ? 'light'
-      : 'dark'
-
-    document.documentElement.dataset.theme = nextTheme
-    setTheme(nextTheme)
-  }
+  const { theme, toggleTheme } = useTheme()
 
   return (
     <main className="min-h-screen bg-background text-foreground">

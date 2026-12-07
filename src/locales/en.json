@@ -16,7 +16,8 @@
         "headline2": "Better code.",
         "description": "I build modern websites and custom digital solutions, combining clean design, thoughtful development and attention to detail.",
         "primaryCta": "Start a project",
-        "secondaryCta": "Explore my work"
+        "secondaryCta": "Explore my work",
+        "location": "Based in Italy, available worldwide"
     },
     "theme": {
         "light": "Switch to light mode",
@@ -37,5 +38,13 @@
         "notFound": "Page not found",
         "projectTitle": "Project details",
         "backToTop": "Back to top"
+    },
+    "matter": {
+        "sphere": "Sphere",
+        "torus": "Torus",
+        "wave": "Wave",
+        "pause": "Pause animation",
+        "play": "Play animation",
+        "caption": "Digital matter / Interactive experience"
     }
 }

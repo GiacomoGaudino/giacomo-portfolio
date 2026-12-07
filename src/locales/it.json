@@ -16,7 +16,8 @@
         "headline2": "Better code.",
         "description": "Realizzo siti web moderni e soluzioni digitali personalizzate, combinando design, sviluppo e attenzione ai dettagli.",
         "primaryCta": "Parliamo del tuo progetto",
-        "secondaryCta": "Esplora i miei lavori"
+        "secondaryCta": "Esplora i miei lavori",
+        "location": "Dall'Italia, ovunque nel mondo"
     },
     "theme": {
         "light": "Attiva tema chiaro",
@@ -37,5 +38,13 @@
         "notFound": "Pagina non trovata",
         "projectTitle": "Dettagli del progetto",
         "backToTop": "Torna in alto"
+    },
+    "matter": {
+        "sphere": "Sfera",
+        "torus": "Toroide",
+        "wave": "Onda",
+        "pause": "Metti in pausa l'animazione",
+        "play": "Avvia l'animazione",
+        "caption": "Materia digitale / Esperienza interattiva"
     }
 }

@@ -1,0 +1,41 @@
+/* ========================================
+   SELF-HOSTED VARIABLE FONTS
+   ======================================== */
+
+/* 01. Inter — Body typography */
+
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+
+    src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'
+        ) format('woff2');
+}
+
+
+/* 02. Space Grotesk — Display typography */
+
+@font-face {
+    font-family: 'Space Grotesk Variable';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+
+    src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2'
+        ) format('woff2');
+}
+
+
+/* 03. JetBrains Mono — Technical typography */
+
+@font-face {
+    font-family: 'JetBrains Mono Variable';
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+
+    src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2'
+        ) format('woff2');
+}

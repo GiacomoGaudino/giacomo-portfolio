@@ -1,13 +1,55 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>giacomo-portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <meta name="description"
+    content="Sviluppatore web freelance specializzato in landing page, siti web professionali, e-commerce e applicazioni web personalizzate." />
+
+  <meta name="theme-color" content="#101010" />
+
+  <meta name="color-scheme" content="dark light" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <title>
+    Giacomo | Sviluppatore Web Freelance
+  </title>
+
+  <script>
+    try {
+      const savedTheme =
+        localStorage.getItem('theme')
+
+      const theme =
+        savedTheme === 'light'
+          ? 'light'
+          : 'dark'
+
+      document.documentElement.dataset.theme =
+        theme
+
+    } catch {
+      document.documentElement.dataset.theme =
+        'dark'
+    }
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <noscript>
+    Per utilizzare questo sito è necessario
+    abilitare JavaScript.
+
+    JavaScript is required to use this website.
+  </noscript>
+
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

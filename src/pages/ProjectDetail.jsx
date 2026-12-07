@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import Link from '../components/ui/LocalizedLink'
 import { useTranslation } from 'react-i18next'
 
 import {

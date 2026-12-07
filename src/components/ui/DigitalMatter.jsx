@@ -9,10 +9,13 @@ import {
     createParticles,
     getShapePosition,
     lerp,
-    projectPoint,
+    createRotationCache,
+    projectPointCached,
 } from '../../utils/particleGeometry'
 
 const SHAPES = ['sphere', 'torus', 'wave']
+
+const TWO_PI = Math.PI * 2
 
 export default function DigitalMatter() {
     const { theme } = useTheme()
@@ -21,6 +24,8 @@ export default function DigitalMatter() {
     const containerRef = useRef(null)
     const canvasRef = useRef(null)
     const timeRef = useRef(0)
+
+    const engineRef = useRef(null)
 
     const [shape, setShape] = useState('sphere')
 
@@ -36,17 +41,14 @@ export default function DigitalMatter() {
         paused,
     })
 
-    useEffect(() => {
-        settingsRef.current = {
-            theme,
-            shape,
-            paused,
-        }
-    }, [theme, shape, paused])
+    // Canvas rendering engine
 
     useEffect(() => {
         const container = containerRef.current
         const canvas = canvasRef.current
+
+        if (!container || !canvas) return
+
         const context = canvas.getContext('2d')
 
         if (!context) return
@@ -57,48 +59,371 @@ export default function DigitalMatter() {
 
         let frameId = null
         let previousTime = null
-        let isVisible = true
+
+        let isVisible = false
+        let disposed = false
 
         let particles = []
 
-        const pointer = { x: 0, y: 0 }
-        const rotation = { x: 0.35, y: 0 }
+        const pointer = {
+            x: 0,
+            y: 0,
+        }
+
+        const rotation = {
+            x: 0.35,
+            y: 0,
+        }
+
+        // Reusable geometry objects
+
+        const target = {
+            x: 0,
+            y: 0,
+            z: 0,
+        }
+
+        const projected = {
+            x: 0,
+            y: 0,
+            depth: 0,
+            scale: 0,
+        }
+
+        const rotationCache = {
+            cosX: 0,
+            sinX: 0,
+            cosY: 0,
+            sinY: 0,
+        }
+
+        // Rendering conditions
+
+        function canDraw() {
+            return (
+                !disposed &&
+                isVisible &&
+                !document.hidden &&
+                width > 0 &&
+                height > 0
+            )
+        }
+
+        function shouldAnimate() {
+            return (
+                canDraw() &&
+                !settingsRef.current.paused
+            )
+        }
+
+        // Draw a single frame
+
+        function draw(delta = 0, staticFrame = false) {
+            if (disposed || !width || !height) {
+                return
+            }
+
+            const {
+                theme: currentTheme,
+                shape: currentShape,
+            } = settingsRef.current
+
+            if (!staticFrame) {
+                timeRef.current += delta
+
+                const rotationSpeed =
+                    1 - Math.pow(
+                        0.96,
+                        delta * 60
+                    )
+
+                rotation.x = lerp(
+                    rotation.x,
+                    0.35 + pointer.y,
+                    rotationSpeed
+                )
+
+                rotation.y = lerp(
+                    rotation.y,
+                    timeRef.current * 0.25 +
+                    pointer.x,
+                    rotationSpeed
+                )
+            }
+
+            context.clearRect(
+                0,
+                0,
+                width,
+                height
+            )
+
+            const centerX = width / 2
+            const centerY = height / 2
+
+            const projectionRadius =
+                radius * 1.5
+
+            // Set the color once per frame
+
+            context.fillStyle =
+                currentTheme === 'dark'
+                    ? '#C6F85D'
+                    : '#446500'
+
+            const morphSpeed = staticFrame
+                ? 1
+                : 1 - Math.exp(-3.5 * delta)
+
+            // Calculate rotation values once per frame
+
+            createRotationCache(
+                rotation.x,
+                rotation.y,
+                rotationCache
+            )
+
+            for (const particle of particles) {
+
+                getShapePosition(
+                    particle,
+                    currentShape,
+                    timeRef.current,
+                    target
+                )
+
+                particle.x = lerp(
+                    particle.x,
+                    target.x,
+                    morphSpeed
+                )
+
+                particle.y = lerp(
+                    particle.y,
+                    target.y,
+                    morphSpeed
+                )
+
+                particle.z = lerp(
+                    particle.z,
+                    target.z,
+                    morphSpeed
+                )
+
+                projectPointCached(
+                    particle,
+                    rotationCache,
+                    projected
+                )
+
+                const x =
+                    centerX +
+                    projected.x * projectionRadius
+
+                const y =
+                    centerY +
+                    projected.y * projectionRadius
+
+                const opacity = Math.min(
+                    1,
+                    Math.max(
+                        0.1,
+                        0.15 +
+                        (projected.depth + 1) * 0.35
+                    )
+                )
+
+                const size =
+                    0.5 + projected.scale * 0.9
+
+                context.globalAlpha = opacity
+
+                context.beginPath()
+
+                context.arc(
+                    x,
+                    y,
+                    size,
+                    0,
+                    TWO_PI
+                )
+
+                context.fill()
+            }
+
+            context.globalAlpha = 1
+        }
+
+        // Stop the rendering loop
+
+        function stopLoop() {
+            if (frameId !== null) {
+                cancelAnimationFrame(frameId)
+
+                frameId = null
+            }
+
+            previousTime = null
+        }
+
+        // Animation frame
+
+        function render(timestamp) {
+            frameId = null
+
+            if (!shouldAnimate()) {
+                previousTime = null
+                return
+            }
+
+            const delta =
+                previousTime === null
+                    ? 0
+                    : Math.min(
+                        (timestamp - previousTime) / 1000,
+                        0.05
+                    )
+
+            previousTime = timestamp
+
+            draw(delta)
+
+            if (shouldAnimate()) {
+                frameId =
+                    requestAnimationFrame(render)
+            }
+        }
+
+        // Start the rendering loop
+
+        function startLoop() {
+            if (
+                !shouldAnimate() ||
+                frameId !== null
+            ) {
+                return
+            }
+
+            previousTime = null
+
+            frameId =
+                requestAnimationFrame(render)
+        }
+
+        // Synchronize rendering with current conditions
+
+        function syncRendering() {
+            if (!canDraw()) {
+                stopLoop()
+                return
+            }
+
+            if (settingsRef.current.paused) {
+                stopLoop()
+
+                // Draw only one static frame
+                draw(0, true)
+
+                return
+            }
+
+            startLoop()
+        }
+
+        // Canvas resizing
 
         function resize() {
-            width = container.clientWidth
-            height = container.clientHeight
+            const nextWidth =
+                container.clientWidth
 
-            if (!width || !height) return
+            const nextHeight =
+                container.clientHeight
+
+            if (!nextWidth || !nextHeight) {
+                width = 0
+                height = 0
+
+                stopLoop()
+                return
+            }
 
             const dpr = Math.min(
                 window.devicePixelRatio || 1,
                 2
             )
 
-            canvas.width = width * dpr
-            canvas.height = height * dpr
+            const pixelWidth =
+                Math.round(nextWidth * dpr)
 
-            context.setTransform(dpr, 0, 0, dpr, 0, 0)
+            const pixelHeight =
+                Math.round(nextHeight * dpr)
 
-            radius = Math.min(width, height) * 0.4
+            const hasChanged =
+                width !== nextWidth ||
+                height !== nextHeight ||
+                canvas.width !== pixelWidth ||
+                canvas.height !== pixelHeight
 
-            const count = width < 500 ? 550 : 1100
+            if (hasChanged) {
+                width = nextWidth
+                height = nextHeight
 
-            if (particles.length !== count) {
-                particles = createParticles(count)
+                canvas.width = pixelWidth
+                canvas.height = pixelHeight
+
+                context.setTransform(
+                    dpr,
+                    0,
+                    0,
+                    dpr,
+                    0,
+                    0
+                )
+
+                radius =
+                    Math.min(width, height) * 0.4
+
+                const count =
+                    width < 500 ? 550 : 1100
+
+                if (particles.length !== count) {
+                    particles =
+                        createParticles(count)
+                }
             }
+
+            syncRendering()
         }
 
-        function handlePointerMove(event) {
-            const bounds = container.getBoundingClientRect()
+        // Pointer interaction
 
-            if (!bounds.width || !bounds.height) return
+        function handlePointerMove(event) {
+            if (
+                settingsRef.current.paused ||
+                !isVisible
+            ) {
+                return
+            }
+
+            const bounds =
+                container.getBoundingClientRect()
+
+            if (
+                !bounds.width ||
+                !bounds.height
+            ) {
+                return
+            }
 
             pointer.x =
-                (event.clientX - bounds.left) / bounds.width - 0.5
+                (event.clientX - bounds.left) /
+                bounds.width -
+                0.5
 
             pointer.y =
-                (event.clientY - bounds.top) / bounds.height - 0.5
+                (event.clientY - bounds.top) /
+                bounds.height -
+                0.5
         }
 
         function handlePointerLeave() {
@@ -106,140 +431,55 @@ export default function DigitalMatter() {
             pointer.y = 0
         }
 
-        function render(timestamp) {
-            const {
-                theme: currentTheme,
-                shape: currentShape,
-                paused: isPaused,
-            } = settingsRef.current
+        // Observe canvas dimensions
 
-            const delta = previousTime === null
-                ? 0
-                : Math.min(
-                    (timestamp - previousTime) / 1000,
-                    0.05
-                )
-
-            previousTime = timestamp
-
-            if (isVisible && !document.hidden) {
-                if (!isPaused) {
-                    timeRef.current += delta
-
-                    rotation.x = lerp(
-                        rotation.x,
-                        0.35 + pointer.y,
-                        0.04
-                    )
-
-                    rotation.y = lerp(
-                        rotation.y,
-                        timeRef.current * 0.25 + pointer.x,
-                        0.04
-                    )
-                }
-
-                context.clearRect(0, 0, width, height)
-
-                const centerX = width / 2
-                const centerY = height / 2
-
-                const color = currentTheme === 'dark'
-                    ? '198, 248, 93'
-                    : '68, 101, 0'
-
-                const morphSpeed = isPaused
-                    ? 1
-                    : 1 - Math.exp(-3.5 * delta)
-
-                for (const particle of particles) {
-                    const target = getShapePosition(
-                        particle,
-                        currentShape,
-                        timeRef.current
-                    )
-
-                    particle.x = lerp(
-                        particle.x,
-                        target.x,
-                        morphSpeed
-                    )
-
-                    particle.y = lerp(
-                        particle.y,
-                        target.y,
-                        morphSpeed
-                    )
-
-                    particle.z = lerp(
-                        particle.z,
-                        target.z,
-                        morphSpeed
-                    )
-
-                    const projected = projectPoint(
-                        particle,
-                        rotation.x,
-                        rotation.y
-                    )
-
-                    const x =
-                        centerX + projected.x * radius * 1.5
-
-                    const y =
-                        centerY + projected.y * radius * 1.5
-
-                    const opacity = Math.min(
-                        1,
-                        Math.max(
-                            0.1,
-                            0.15 + (projected.depth + 1) * 0.35
-                        )
-                    )
-
-                    const size = 0.5 + projected.scale * 0.9
-
-                    context.beginPath()
-
-                    context.arc(
-                        x,
-                        y,
-                        size,
-                        0,
-                        Math.PI * 2
-                    )
-
-                    context.fillStyle =
-                        `rgba(${color}, ${opacity})`
-
-                    context.fill()
-                }
-            }
-
-            frameId = requestAnimationFrame(render)
-        }
-
-        const resizeObserver = new ResizeObserver(resize)
-
-        const intersectionObserver = new IntersectionObserver(
-            ([entry]) => {
-                isVisible = entry.isIntersecting
-                previousTime = null
-            }
-        )
+        const resizeObserver =
+            new ResizeObserver(resize)
 
         resizeObserver.observe(container)
+
+        // Stop animation when canvas leaves viewport
+
+        const intersectionObserver =
+            new IntersectionObserver(
+                ([entry]) => {
+                    isVisible =
+                        entry.isIntersecting
+
+                    syncRendering()
+                },
+                {
+                    threshold: 0,
+                }
+            )
+
         intersectionObserver.observe(container)
+
+        // Stop animation in inactive browser tabs
+
+        function handleVisibilityChange() {
+            syncRendering()
+        }
+
+        document.addEventListener(
+            'visibilitychange',
+            handleVisibilityChange
+        )
+
+        // Pointer events
 
         container.addEventListener(
             'pointermove',
-            handlePointerMove
+            handlePointerMove,
+            { passive: true }
         )
 
         container.addEventListener(
             'pointerleave',
             handlePointerLeave
         )
+
+        // Reduced motion preferences
 
         const motionPreference = window.matchMedia(
             '(prefers-reduced-motion: reduce)'
@@ -256,15 +496,28 @@ export default function DigitalMatter() {
             handleMotionPreference
         )
 
+        // Expose synchronization to React state
+
+        engineRef.current = {
+            sync: syncRendering,
+        }
+
         resize()
 
-        frameId = requestAnimationFrame(render)
+        // Cleanup
 
         return () => {
-            cancelAnimationFrame(frameId)
+            disposed = true
+
+            stopLoop()
 
             resizeObserver.disconnect()
             intersectionObserver.disconnect()
+
+            document.removeEventListener(
+                'visibilitychange',
+                handleVisibilityChange
+            )
 
             container.removeEventListener(
                 'pointermove',
@@ -280,82 +533,123 @@ export default function DigitalMatter() {
                 'change',
                 handleMotionPreference
             )
+
+            engineRef.current = null
         }
     }, [])
+
+    // Update rendering when React state changes
+
+    useEffect(() => {
+        settingsRef.current = {
+            theme,
+            shape,
+            paused,
+        }
+
+        engineRef.current?.sync()
+
+    }, [theme, shape, paused])
 
     return (
         <div className="relative w-full">
 
+            {/* Particle canvas */}
+
             <div
                 ref={containerRef}
                 className="
-          relative aspect-square
-          w-full overflow-hidden
-        "
+                    relative aspect-square
+                    w-full overflow-hidden
+                "
             >
                 <canvas
                     ref={canvasRef}
                     aria-hidden="true"
-                    className="absolute inset-0 h-full w-full"
+                    className="
+                        absolute inset-0
+                        h-full w-full
+                    "
                 />
             </div>
 
-            <div
-                className="
-          flex flex-wrap items-center
-          justify-center gap-2
-        "
-            >
-                {SHAPES.map((item) => (
+            {/* Shape controls */}
+
+            <div className="
+                flex flex-wrap items-center
+                justify-center gap-2
+            ">
+                {SHAPES.map(item => (
                     <button
                         key={item}
                         type="button"
                         onClick={() => setShape(item)}
                         aria-pressed={shape === item}
                         className={`
-              rounded-md border px-3 py-2
-              font-mono text-[10px] uppercase
-              tracking-wider transition-colors
-              ${shape === item
+                            rounded-md border
+                            px-3 py-2
+                            font-mono text-[10px]
+                            uppercase tracking-wider
+                            transition-colors
+
+                            ${shape === item
                                 ? 'border-accent-text text-accent-text'
                                 : 'border-border text-muted hover:text-foreground'
                             }
-            `}
+                        `}
                     >
                         {t(`matter.${item}`)}
                     </button>
                 ))}
 
+                {/* Play / Pause */}
+
                 <button
                     type="button"
-                    onClick={() => setPaused(previous => !previous)}
+                    onClick={() =>
+                        setPaused(previous => !previous)
+                    }
                     aria-label={t(
-                        paused ? 'matter.play' : 'matter.pause'
+                        paused
+                            ? 'matter.play'
+                            : 'matter.pause'
                     )}
                     title={t(
-                        paused ? 'matter.play' : 'matter.pause'
+                        paused
+                            ? 'matter.play'
+                            : 'matter.pause'
                     )}
                     className="
-            flex h-9 w-9 items-center
-            justify-center rounded-md
-            border border-border text-muted
-            hover:text-accent-text
-          "
+                        flex h-9 w-9
+                        items-center justify-center
+                        rounded-md border
+                        border-border text-muted
+                        transition-colors
+                        hover:text-accent-text
+                    "
                 >
-                    {paused
-                        ? <Play size={14} aria-hidden="true" />
-                        : <Pause size={14} aria-hidden="true" />
-                    }
+                    {paused ? (
+                        <Play
+                            size={14}
+                            aria-hidden="true"
+                        />
+                    ) : (
+                        <Pause
+                            size={14}
+                            aria-hidden="true"
+                        />
+                    )}
                 </button>
             </div>
 
-            <p
-                className="
-          mt-4 text-center font-mono
-          text-[10px] uppercase
-          tracking-widest text-muted
-        "
-            >
+            {/* Figure caption */}
+
+            <p className="
+                mt-4 text-center
+                font-mono text-[10px]
+                uppercase tracking-widest
+                text-muted
+            ">
                 {t('matter.caption')}
             </p>
 

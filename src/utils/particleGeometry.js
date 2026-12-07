@@ -1,21 +1,46 @@
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 
+const TORUS_MAJOR_RADIUS = 0.75
+const TORUS_MINOR_RADIUS = 0.32
+
 export function createParticles(count) {
     return Array.from({ length: count }, (_, index) => {
         const z = 1 - (2 * (index + 0.5)) / count
         const radius = Math.sqrt(1 - z * z)
         const angle = index * GOLDEN_ANGLE
 
-        const x = radius * Math.cos(angle)
-        const y = radius * Math.sin(angle)
+        const cosAngle = Math.cos(angle)
+        const sinAngle = Math.sin(angle)
+
+        const x = radius * cosAngle
+        const y = radius * sinAngle
+
+        // Precalculate torus geometry
+
+        const v = z * Math.PI
+
+        const torusRadius =
+            TORUS_MAJOR_RADIUS +
+            TORUS_MINOR_RADIUS * Math.cos(v)
 
         return {
             index,
             angle,
+
             baseX: x,
             baseY: y,
             baseZ: z,
+
+            torusX: torusRadius * cosAngle,
+            torusY: torusRadius * sinAngle,
+            torusZ: TORUS_MINOR_RADIUS * Math.sin(v),
+
+            waveX: x * 1.3,
+            waveY: y * 0.5,
+            waveZ: z * 0.6,
+            wavePhase: x * 5,
+
             x,
             y,
             z,
@@ -23,81 +48,119 @@ export function createParticles(count) {
     })
 }
 
-export function getShapePosition(particle, shape, time) {
-    const {
-        baseX,
-        baseY,
-        baseZ,
-        angle,
-    } = particle
-
+export function getShapePosition(
+    particle,
+    shape,
+    time,
+    output = {}
+) {
     switch (shape) {
         case 'torus': {
-            const majorRadius = 0.75
-            const minorRadius = 0.32
-            const u = angle
-            const v = baseZ * Math.PI
+            output.x = particle.torusX
+            output.y = particle.torusY
+            output.z = particle.torusZ
 
-            return {
-                x: (majorRadius + minorRadius * Math.cos(v))
-                    * Math.cos(u),
-
-                y: (majorRadius + minorRadius * Math.cos(v))
-                    * Math.sin(u),
-
-                z: minorRadius * Math.sin(v),
-            }
+            break
         }
 
-        case 'wave':
-            return {
-                x: baseX * 1.3,
-                y: Math.sin(baseX * 5 + time) * 0.35
-                    + baseY * 0.5,
-                z: baseZ * 0.6,
-            }
+        case 'wave': {
+            output.x = particle.waveX
+
+            output.y =
+                Math.sin(particle.wavePhase + time) *
+                0.35 +
+                particle.waveY
+
+            output.z = particle.waveZ
+
+            break
+        }
 
         case 'sphere':
-        default:
-            return {
-                x: baseX,
-                y: baseY,
-                z: baseZ,
-            }
+        default: {
+            output.x = particle.baseX
+            output.y = particle.baseY
+            output.z = particle.baseZ
+
+            break
+        }
     }
+
+    return output
 }
 
 export function lerp(start, end, amount) {
     return start + (end - start) * amount
 }
 
+export function createRotationCache(
+    rotationX,
+    rotationY,
+    output = {}
+) {
+    output.cosX = Math.cos(rotationX)
+    output.sinX = Math.sin(rotationX)
+
+    output.cosY = Math.cos(rotationY)
+    output.sinY = Math.sin(rotationY)
+
+    return output
+}
+
+export function projectPointCached(
+    particle,
+    rotation,
+    output = {}
+) {
+    const {
+        cosX,
+        sinX,
+        cosY,
+        sinY,
+    } = rotation
+
+    const x =
+        particle.x * cosY -
+        particle.z * sinY
+
+    const z =
+        particle.x * sinY +
+        particle.z * cosY
+
+    const y =
+        particle.y * cosX -
+        z * sinX
+
+    const depth =
+        particle.y * sinX +
+        z * cosX
+
+    const perspective =
+        1 / (1.6 - depth * 0.4)
+
+    output.x = x * perspective
+    output.y = y * perspective
+    output.depth = depth
+    output.scale = perspective
+
+    return output
+}
+
+// Compatibility with the original geometry API
+
 export function projectPoint(
     particle,
     rotationX,
     rotationY
 ) {
-    const cosX = Math.cos(rotationX)
-    const sinX = Math.sin(rotationX)
+    const rotation = createRotationCache(
+        rotationX,
+        rotationY
+    )
 
-    const cosY = Math.cos(rotationY)
-    const sinY = Math.sin(rotationY)
-
-    const x = particle.x * cosY
-        - particle.z * sinY
-
-    const z = particle.x * sinY
-        + particle.z * cosY
-
-    const y = particle.y * cosX - z * sinX
-
-    const depth = particle.y * sinX + z * cosX
-
-    const perspective = 1 / (1.6 - depth * 0.4)
-
-    return {
-        x: x * perspective,
-        y: y * perspective,
-        depth,
-        scale: perspective,
-    }
+    return projectPointCached(
+        particle,
+        rotation
+    )
 }
+

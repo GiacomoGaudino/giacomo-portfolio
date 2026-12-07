@@ -572,7 +572,7 @@ export default function Contact() {
                                         {t('contact.privacy')}{' '}
 
                                         <a
-                                            href="/privacy"
+                                            href={`/${i18n.resolvedLanguage === 'en' ? 'en' : 'it'}/privacy`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="text-accent-text underline"

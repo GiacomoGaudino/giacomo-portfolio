@@ -1,6 +1,8 @@
+import { removeLanguagePrefix } from '../../utils/localizedPath'
 
 import { useState, useEffect, useRef } from 'react'
-import { Link, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
+import Link from '../ui/LocalizedLink'
 import { useTranslation } from 'react-i18next'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 
@@ -28,7 +30,7 @@ export default function Navbar() {
     const location = useLocation()
 
     const activeSection = useActiveSection(
-        location.pathname === '/'
+        removeLanguagePrefix(location.pathname) === '/'
     )
 
     const [menuOpen, setMenuOpen] = useState(false)

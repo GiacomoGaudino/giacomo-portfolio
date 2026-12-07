@@ -5,11 +5,31 @@ import { initReactI18next } from 'react-i18next'
 import it from './locales/it.json'
 import en from './locales/en.json'
 
-const savedLanguage = localStorage.getItem('language')
+import {
+    getLanguageFromPath,
+    getPreferredLanguage,
+    normalizeLanguage,
+} from './utils/localizedPath'
 
-const defaultLanguage = ['it', 'en'].includes(savedLanguage)
-    ? savedLanguage
-    : 'it'
+const initialLanguage =
+    getLanguageFromPath(window.location.pathname) ||
+    getPreferredLanguage()
+
+function synchronizeLanguage(language) {
+    const normalized =
+        normalizeLanguage(language)
+
+    document.documentElement.lang = normalized
+
+    try {
+        localStorage.setItem(
+            'language',
+            normalized
+        )
+    } catch {
+        // Storage may be unavailable
+    }
+}
 
 i18n
     .use(initReactI18next)
@@ -19,7 +39,7 @@ i18n
             en: { translation: en },
         },
 
-        lng: defaultLanguage,
+        lng: initialLanguage,
         fallbackLng: 'en',
         supportedLngs: ['it', 'en'],
 
@@ -28,11 +48,11 @@ i18n
         },
     })
 
-document.documentElement.lang = defaultLanguage
+synchronizeLanguage(initialLanguage)
 
-i18n.on('languageChanged', (language) => {
-    localStorage.setItem('language', language)
-    document.documentElement.lang = language
-})
+i18n.on(
+    'languageChanged',
+    synchronizeLanguage
+)
 
 export default i18n

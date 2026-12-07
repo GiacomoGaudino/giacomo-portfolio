@@ -1,21 +1,23 @@
 
-import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 
 import MagneticContent from './MagneticContent'
+import LocalizedLink from './LocalizedLink'
 
 const variants = {
     primary: `
-    bg-accent text-accent-foreground
-    hover:brightness-95
-  `,
+        bg-accent text-accent-foreground
+        hover:brightness-95
+    `,
+
     secondary: `
-    border border-border text-foreground
-    hover:border-accent-text
-  `,
+        border border-border text-foreground
+        hover:border-accent-text
+    `,
+
     ghost: `
-    text-foreground hover:bg-surface
-  `,
+        text-foreground hover:bg-surface
+    `,
 }
 
 export default function Button({
@@ -29,14 +31,15 @@ export default function Button({
     ...props
 }) {
     const classes = `
-    interactive-button
-    inline-flex items-center justify-center
-    gap-2 rounded-md px-5 py-3
-    text-sm font-semibold
-    transition-colors duration-300
-    ${variants[variant]}
-    ${className}
-  `
+        interactive-button
+        inline-flex items-center justify-center
+        gap-2 rounded-md px-5 py-3
+        text-sm font-semibold
+        transition-colors duration-300
+
+        ${variants[variant]}
+        ${className}
+    `
 
     const innerContent = (
         <>
@@ -57,15 +60,18 @@ export default function Button({
         </MagneticContent>
     ) : innerContent
 
-    if (href?.startsWith('/')) {
+    if (
+        href?.startsWith('/') &&
+        !href.startsWith('//')
+    ) {
         return (
-            <Link
+            <LocalizedLink
                 to={href}
                 className={classes}
                 {...props}
             >
                 {content}
-            </Link>
+            </LocalizedLink>
         )
     }
 

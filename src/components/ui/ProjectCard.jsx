@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router'
+import Link from './LocalizedLink'
 import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 

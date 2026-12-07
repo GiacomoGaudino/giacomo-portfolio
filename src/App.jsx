@@ -1,37 +1,97 @@
 
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router'
 
-import MainLayout from './components/layout/MainLayout'
-import Home from './pages/Home'
-import ProjectDetail from './pages/ProjectDetail'
-import Privacy from './pages/Privacy'
-import NotFound from './pages/NotFound'
+import LocalizedLayout, {
+  LegacyRedirect,
+} from './components/layout/LocalizedLayout'
 
-function App() {
+import Home from './pages/Home'
+import PageLoader from './components/ui/PageLoader'
+
+const ProjectDetail = lazy(
+  () => import('./pages/ProjectDetail')
+)
+
+const Privacy = lazy(
+  () => import('./pages/Privacy')
+)
+
+const NotFound = lazy(
+  () => import('./pages/NotFound')
+)
+
+export default function App() {
   return (
     <Routes>
-      <Route element={<MainLayout />}>
 
-        <Route index element={<Home />} />
+      {/* Default language redirect */}
+
+      <Route
+        path="/"
+        element={<LegacyRedirect />}
+      />
+
+      {/* Legacy routes */}
+
+      <Route
+        path="/privacy"
+        element={<LegacyRedirect />}
+      />
+
+      <Route
+        path="/projects/:slug"
+        element={<LegacyRedirect />}
+      />
+
+      {/* Localized website */}
+
+      <Route
+        path="/:language"
+        element={<LocalizedLayout />}
+      >
+
+        <Route
+          index
+          element={<Home />}
+        />
 
         <Route
           path="projects/:slug"
-          element={<ProjectDetail />}
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <ProjectDetail />
+            </Suspense>
+          }
         />
 
         <Route
           path="privacy"
-          element={<Privacy />}
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <Privacy />
+            </Suspense>
+          }
         />
 
         <Route
           path="*"
-          element={<NotFound />}
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <NotFound />
+            </Suspense>
+          }
         />
 
       </Route>
+
+      {/* Fallback redirect */}
+
+      <Route
+        path="*"
+        element={<LegacyRedirect />}
+      />
+
     </Routes>
   )
 }
-
-export default App

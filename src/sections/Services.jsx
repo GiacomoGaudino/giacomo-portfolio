@@ -56,6 +56,9 @@ export default function Services() {
 
                         <Button
                             href="/#contact"
+                            state={{
+                                selectedService: service.id,
+                            }}
                             variant="secondary"
                             icon
                             className="mt-6"

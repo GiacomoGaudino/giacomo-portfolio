@@ -299,5 +299,54 @@
                 "answer": "Certamente. Possiamo organizzare il progetto da remoto attraverso videocall, email e strumenti di comunicazione online, indipendentemente dalla tua posizione geografica."
             }
         }
+    },
+    "contact": {
+        "label": "Contatti",
+        "heading1": "Le grandi idee",
+        "heading2": "nascono da un dialogo.",
+        "description": "Hai un progetto in mente? Raccontami la tua idea e scopriamo insieme come realizzarla.",
+        "directTitle": "Parliamone.",
+        "directDescription": "Preferisci un contatto diretto? Puoi scrivermi via email o WhatsApp per discutere del tuo progetto.",
+        "whatsappLabel": "Scrivimi su WhatsApp",
+        "whatsappMessage": "Ciao Giacomo! Ho visitato il tuo sito e vorrei parlarti di un progetto.",
+        "name": "Nome e cognome",
+        "email": "Indirizzo email",
+        "service": "Di cosa hai bisogno?",
+        "other": "Altro",
+        "budget": "Budget indicativo",
+        "budgets": {
+            "unsure": "Da definire insieme",
+            "under500": "Meno di €500",
+            "500to1000": "Da €500 a €999",
+            "1000to2500": "Da €1.000 a €2.500",
+            "over2500": "Oltre €2.500"
+        },
+        "message": "Raccontami il tuo progetto",
+        "placeholder": "Descrivi brevemente la tua idea, gli obiettivi e le funzionalità che desideri...",
+        "privacy": "Dichiaro di aver letto",
+        "privacyLink": "l'informativa sulla privacy",
+        "submit": "Invia la tua richiesta",
+        "sending": "Invio in corso...",
+        "requiredFields": "* Campi obbligatori",
+        "successTitle": "Messaggio ricevuto!",
+        "successMessage": "Grazie per avermi contattato. Ti risponderò appena possibile per approfondire il tuo progetto.",
+        "sendAnother": "Invia un'altra richiesta",
+        "status": {
+            "error": "Non è stato possibile inviare il messaggio. Riprova oppure contattami direttamente via email.",
+            "invalid": "Completa correttamente tutti i campi obbligatori.",
+            "unconfigured": "Il servizio di invio non è ancora configurato."
+        }
+    },
+    "footer": {
+        "role": "Sviluppatore web indipendente",
+        "description": "Design, sviluppo e soluzioni digitali personalizzate. Dall'idea al codice, con attenzione a ogni dettaglio.",
+        "navigation": "Navigazione",
+        "connect": "Restiamo in contatto",
+        "rights": "Tutti i diritti riservati.",
+        "privacy": "Privacy Policy",
+        "signature": "Designed with purpose. Built from scratch."
+    },
+    "privacy": {
+        "pending": "L'informativa sulla privacy è in fase di preparazione. Questa versione del sito è destinata esclusivamente allo sviluppo e ai test."
     }
 }

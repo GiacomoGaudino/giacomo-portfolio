@@ -299,5 +299,54 @@
                 "answer": "Absolutely. We can manage the entire project remotely through video calls, email and online communication tools, regardless of your location."
             }
         }
+    },
+    "contact": {
+        "label": "Contact",
+        "heading1": "Great projects start",
+        "heading2": "with a conversation.",
+        "description": "Have a project in mind? Tell me about your idea and let's explore how to bring it to life.",
+        "directTitle": "Let's talk.",
+        "directDescription": "Prefer a direct conversation? Get in touch via email or WhatsApp to discuss your project.",
+        "whatsappLabel": "Message me on WhatsApp",
+        "whatsappMessage": "Hi Giacomo! I've visited your website and I'd like to discuss a project with you.",
+        "name": "Full name",
+        "email": "Email address",
+        "service": "What do you need?",
+        "other": "Other",
+        "budget": "Estimated budget",
+        "budgets": {
+            "unsure": "Let's discuss it",
+            "under500": "Under €500",
+            "500to1000": "€500 to €999",
+            "1000to2500": "€1,000 to €2,500",
+            "over2500": "Over €2,500"
+        },
+        "message": "Tell me about your project",
+        "placeholder": "Briefly describe your idea, your goals and the functionality you're looking for...",
+        "privacy": "I acknowledge that I have read",
+        "privacyLink": "the privacy policy",
+        "submit": "Send your inquiry",
+        "sending": "Sending...",
+        "requiredFields": "* Required fields",
+        "successTitle": "Message received!",
+        "successMessage": "Thank you for getting in touch. I'll get back to you as soon as possible to discuss your project.",
+        "sendAnother": "Send another inquiry",
+        "status": {
+            "error": "Your message could not be sent. Please try again or contact me directly via email.",
+            "invalid": "Please complete all required fields correctly.",
+            "unconfigured": "The submission service has not been configured yet."
+        }
+    },
+    "footer": {
+        "role": "Independent Web Developer",
+        "description": "Design, development and custom digital solutions. From idea to code, with attention to every detail.",
+        "navigation": "Navigation",
+        "connect": "Let's connect",
+        "rights": "All rights reserved.",
+        "privacy": "Privacy Policy",
+        "signature": "Designed with purpose. Built from scratch."
+    },
+    "privacy": {
+        "pending": "The privacy policy is currently being prepared. This version of the website is intended for development and testing only."
     }
 }

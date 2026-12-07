@@ -35,6 +35,7 @@
         "backHome": "Back to homepage",
         "comingSoon": "Section under development",
         "notFound": "Page not found",
-        "projectTitle": "Project details"
+        "projectTitle": "Project details",
+        "backToTop": "Back to top"
     }
 }

@@ -46,42 +46,40 @@ export default function ScrollManager() {
                 '(prefers-reduced-motion: reduce)'
             ).matches
 
-        const frame =
-            requestAnimationFrame(() => {
+        const frame = requestAnimationFrame(() => {
 
-                if (hash) {
-                    let elementId = hash.slice(1)
+            if (hash) {
+                let elementId = hash.slice(1)
 
-                    try {
-                        elementId =
-                            decodeURIComponent(elementId)
-                    } catch {
-                        // Keep the original anchor
-                    }
-
-                    const element =
-                        document.getElementById(
-                            elementId
-                        )
-
-                    if (element) {
-                        element.scrollIntoView({
-                            behavior: reducedMotion
-                                ? 'instant'
-                                : 'smooth',
-
-                            block: 'start',
-                        })
-
-                        return
-                    }
+                try {
+                    elementId =
+                        decodeURIComponent(elementId)
+                } catch {
+                    // Keep the original anchor
                 }
 
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'instant',
-                })
+                const element =
+                    document.getElementById(elementId)
+
+                if (element) {
+                    element.scrollIntoView({
+                        behavior: reducedMotion
+                            ? 'instant'
+                            : 'smooth',
+
+                        block: 'start',
+                        inline: 'nearest',
+                    })
+
+                    return
+                }
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'instant',
             })
+        })
 
         return () =>
             cancelAnimationFrame(frame)

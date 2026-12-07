@@ -458,7 +458,7 @@ export default function ProjectDetail() {
                 </h2>
 
                 <Button
-                    href="/#contact"
+                    href="/#contact-form"
                     icon
                     magnetic
                     className="

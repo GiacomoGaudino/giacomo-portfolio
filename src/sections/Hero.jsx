@@ -220,7 +220,7 @@ export default function Hero() {
                         mt-10 flex flex-wrap gap-4
                     ">
                         <Button
-                            href="/#contact"
+                            href="/#contact-form"
                             icon
                             magnetic
                         >

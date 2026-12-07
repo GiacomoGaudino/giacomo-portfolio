@@ -202,7 +202,7 @@ export default function Navbar() {
                             href.split('#')[1]
 
                         const isActive =
-                            activeSection === sectionId
+                            activeSection === (sectionId === 'contact-form' ? 'contact' : sectionId)
 
                         return (
                             <Link
@@ -262,7 +262,7 @@ export default function Navbar() {
                     {/* Desktop CTA */}
 
                     <Button
-                        href="/#contact"
+                        href="/#contact-form"
                         icon
                         magnetic
                         className="
@@ -333,7 +333,7 @@ export default function Navbar() {
                         ...navigation,
                         {
                             key: 'contact',
-                            href: '/#contact',
+                            href: '/#contact-form',
                         },
                     ].map(({ key, href }, index) => {
 
@@ -341,7 +341,7 @@ export default function Navbar() {
                             href.split('#')[1]
 
                         const isActive =
-                            activeSection === sectionId
+                            activeSection === (sectionId === 'contact-form' ? 'contact' : sectionId)
 
                         return (
                             <Link

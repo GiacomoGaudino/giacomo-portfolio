@@ -57,7 +57,7 @@ export default function FAQ() {
                     </p>
 
                     <Button
-                        href="/#contact"
+                        href="/#contact-form"
                         variant="secondary"
                         icon
                         className="mt-6"

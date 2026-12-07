@@ -55,7 +55,7 @@ export default function Services() {
                         </p>
 
                         <Button
-                            href="/#contact"
+                            href="/#contact-form"
                             state={{
                                 selectedService: service.id,
                             }}

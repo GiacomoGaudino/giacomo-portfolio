@@ -46,5 +46,98 @@
         "pause": "Pause animation",
         "play": "Play animation",
         "caption": "Digital matter / Interactive experience"
+    },
+    "portfolio": {
+        "label": "Selected work",
+        "heading1": "Designed.",
+        "heading2": "Built from scratch.",
+        "description": "Different projects, different challenges. One approach: turning ideas into meaningful digital solutions.",
+        "preview": "Project preview",
+        "moreProjects": "Want to explore more of my work?",
+        "github": "Explore my GitHub",
+        "categories": {
+            "website": "Website",
+            "ecommerce": "E-commerce",
+            "webapp": "Web application"
+        },
+        "types": {
+            "website": "Website project",
+            "personal": "Personal project"
+        },
+        "detail": {
+            "back": "All projects",
+            "overview": "Overview",
+            "role": "Role",
+            "roleValue": "Full Stack Developer",
+            "type": "Project type",
+            "technologies": "Technologies",
+            "challenge": "The challenge",
+            "solution": "The solution",
+            "features": "Key features",
+            "gallery": "A closer look",
+            "galleryPending": "Project screenshots will be available soon.",
+            "repository": "Explore the code",
+            "live": "Visit website",
+            "next": "Next project",
+            "contact": "Have a similar project in mind?",
+            "contactCta": "Let's talk"
+        },
+        "items": {
+            "del-velabro": {
+                "summary": "A website for a dog breeding establishment, featuring dynamic content management and an administration panel.",
+                "imageAlt": "Preview of the Del Velabro website",
+                "challenge": "Build a website that reflects the identity of the kennel through a carefully designed visual experience while simplifying content management.",
+                "solution": "I developed a Laravel and Blade-based website, integrating Filament for administrative content management. Particular attention was given to image presentation and information architecture.",
+                "features": [
+                    "Dynamic content management",
+                    "Filament administration panel",
+                    "Hero carousel",
+                    "WebP image optimization",
+                    "SEO-ready structure"
+                ]
+            },
+            "cartify": {
+                "summary": "A full-stack e-commerce application featuring a product catalog, shopping cart, Stripe checkout and order management.",
+                "imageAlt": "Preview of the Cartify e-commerce application",
+                "challenge": "Develop a complete e-commerce application, handling both the customer purchase experience and administrative operations.",
+                "solution": "I built a Laravel application backed by MySQL, with a session-based shopping cart and Stripe Checkout integration in test mode. The MVC architecture separates application logic from presentation.",
+                "features": [
+                    "Product catalog and management",
+                    "Session-based shopping cart",
+                    "Stripe Checkout in test mode",
+                    "User authentication",
+                    "Order management and status tracking",
+                    "Administration dashboard"
+                ]
+            },
+            "taskflow": {
+                "summary": "A task management application featuring authentication, a dashboard and workflow organization.",
+                "imageAlt": "Preview of the TaskFlow dashboard",
+                "challenge": "Create an intuitive tool for organizing tasks, tracking their progress and managing everyday activities.",
+                "solution": "I developed a Laravel application following the MVC pattern, using MySQL for data persistence and an authentication system to protect user-specific functionality.",
+                "features": [
+                    "User authentication",
+                    "Protected routes",
+                    "Task creation and editing",
+                    "Task deletion",
+                    "Task status management",
+                    "Overview dashboard"
+                ]
+            },
+            "booknest": {
+                "summary": "A full-stack web application for browsing and administrating a book catalog.",
+                "imageAlt": "Preview of the BookNest library catalog",
+                "challenge": "Organize a relational book catalog that allows visitors to explore content while providing administrators with efficient management tools.",
+                "solution": "I built a Laravel application using Blade and Tailwind CSS, structured the database with Eloquent relationships and separated the public interface from administrative functionality.",
+                "features": [
+                    "Public book catalog",
+                    "Search and author or genre filters",
+                    "Administrative content management",
+                    "CRUD operations",
+                    "Book cover uploads",
+                    "Relational database"
+                ]
+            }
+        }
     }
 }

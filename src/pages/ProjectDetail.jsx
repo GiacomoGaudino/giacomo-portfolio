@@ -1,58 +1,496 @@
 
-import { useParams } from 'react-router'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
+
+import {
+    ArrowLeft,
+    ArrowUpRight,
+    Check,
+    Code2,
+    Globe,
+} from 'lucide-react'
+
+import { FaGithub } from 'react-icons/fa'
+
+import {
+    getProjectBySlug,
+    getNextProject,
+} from '../data/projects'
 
 import Button from '../components/ui/Button'
 import NotFound from './NotFound'
 
-const projects = {
-    'del-velabro': 'Del Velabro',
-    cartify: 'Cartify',
-    taskflow: 'TaskFlow',
-    booknest: 'BookNest',
+function ProjectImage({ src, alt, color, name }) {
+    const [failed, setFailed] = useState(false)
+
+    if (failed) {
+        return (
+            <div
+                className="
+          flex aspect-[16/10] flex-col
+          items-center justify-center
+          gap-4 rounded-lg text-[#101010]
+        "
+                style={{ backgroundColor: color }}
+            >
+                <Code2 size={64} strokeWidth={1} />
+
+                <span
+                    className="
+            font-display text-4xl
+            font-bold tracking-tighter
+          "
+                >
+                    {name}
+                </span>
+            </div>
+        )
+    }
+
+    return (
+        <img
+            src={src}
+            alt={alt}
+            width="1600"
+            height="1000"
+            decoding="async"
+            onError={() => setFailed(true)}
+            className="h-auto w-full rounded-lg"
+        />
+    )
+}
+
+function GalleryImage({ src, alt }) {
+    const [failed, setFailed] = useState(false)
+
+    if (failed) return null
+
+    return (
+        <figure
+            className={`
+        overflow-hidden rounded-lg
+        border border-border bg-surface
+        ${src.includes('mobile')
+                    ? 'mx-auto max-w-sm md:col-span-2'
+                    : ''
+                }
+      `}
+        >
+            <img
+                src={src}
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+                onError={() => setFailed(true)}
+                className="h-auto w-full object-contain"
+            />
+        </figure>
+    )
 }
 
 export default function ProjectDetail() {
     const { slug } = useParams()
     const { t } = useTranslation()
 
-    if (!Object.hasOwn(projects, slug)) {
+    const project = getProjectBySlug(slug)
+    const nextProject = getNextProject(slug)
+
+    if (!project) {
         return <NotFound />
     }
 
+    const translationKey =
+        `portfolio.items.${project.slug}`
+
+    const features = t(
+        `${translationKey}.features`,
+        { returnObjects: true }
+    )
+
     return (
-        <section
+        <article
             className="
         mx-auto max-w-[1440px]
-        px-6 py-24 md:px-12
+        px-6 pb-24 pt-12
+        md:px-12 lg:pt-20
       "
         >
-            <Button href="/#work" variant="secondary">
-                {t('common.backHome')}
-            </Button>
+            {/* Back navigation */}
 
-            <p
+            <Link
+                to="/#work"
                 className="
-          mt-16 font-mono text-xs
-          uppercase tracking-widest text-accent-text
+          inline-flex items-center gap-3
+          text-sm text-muted
+          transition-colors
+          hover:text-accent-text
         "
             >
-                {t('common.projectTitle')}
-            </p>
+                <ArrowLeft size={18} aria-hidden="true" />
+                {t('portfolio.detail.back')}
+            </Link>
 
-            <h1
+            {/* Project header */}
+
+            <header className="mb-12 mt-16">
+
+                <p
+                    className="
+            font-mono text-xs uppercase
+            tracking-widest text-accent-text
+          "
+                >
+                    {project.id} / {' '}
+                    {t(
+                        `portfolio.categories.${project.category}`
+                    )}
+                </p>
+
+                <h1
+                    className="
+            mt-5 font-display
+            text-[clamp(3.5rem,10vw,9rem)]
+            font-bold leading-none
+            tracking-tighter
+          "
+                >
+                    {project.name}
+                    <span className="text-accent-text">.</span>
+                </h1>
+
+                <p
+                    className="
+            mt-8 max-w-2xl text-lg
+            leading-relaxed text-muted md:text-xl
+          "
+                >
+                    {t(`${translationKey}.summary`)}
+                </p>
+
+                <div className="mt-8 flex flex-wrap gap-4">
+
+                    {project.github && (
+                        <Button
+                            href={project.github}
+                            variant="secondary"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <FaGithub size={18} aria-hidden="true" />
+                            {t('portfolio.detail.repository')}
+                            <ArrowUpRight
+                                size={16}
+                                aria-hidden="true"
+                            />
+                        </Button>
+                    )}
+
+                    {project.live && (
+                        <Button
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            icon
+                        >
+                            <Globe size={18} aria-hidden="true" />
+                            {t('portfolio.detail.live')}
+                        </Button>
+                    )}
+
+                </div>
+
+                {/* Project metadata */}
+
+                <dl
+                    className="
+            mt-12 grid gap-8
+            border-y border-border py-8
+            sm:grid-cols-2 lg:grid-cols-3
+          "
+                >
+                    <div>
+                        <dt
+                            className="
+                font-mono text-[10px]
+                uppercase tracking-widest text-muted
+              "
+                        >
+                            {t('portfolio.detail.role')}
+                        </dt>
+
+                        <dd className="mt-3 font-medium">
+                            {t('portfolio.detail.roleValue')}
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt
+                            className="
+                font-mono text-[10px]
+                uppercase tracking-widest text-muted
+              "
+                        >
+                            {t('portfolio.detail.type')}
+                        </dt>
+
+                        <dd className="mt-3 font-medium">
+                            {t(`portfolio.types.${project.type}`)}
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt
+                            className="
+                font-mono text-[10px]
+                uppercase tracking-widest text-muted
+              "
+                        >
+                            {t('portfolio.detail.technologies')}
+                        </dt>
+
+                        <dd className="mt-3 flex flex-wrap gap-2">
+                            {project.technologies.map(technology => (
+                                <span
+                                    key={technology}
+                                    className="
+                    rounded-full border border-border
+                    px-3 py-1 font-mono
+                    text-[10px] text-muted
+                  "
+                                >
+                                    {technology}
+                                </span>
+                            ))}
+                        </dd>
+                    </div>
+                </dl>
+
+            </header>
+
+            {/* Cover */}
+
+            <ProjectImage
+                key={project.slug}
+                src={project.cover}
+                alt={t(`${translationKey}.imageAlt`)}
+                color={project.color}
+                name={project.name}
+            />
+
+            {/* Challenge and solution */}
+
+            <div
                 className="
-          mt-6 font-display
-          text-6xl font-bold tracking-tight
-          md:text-8xl
+          grid gap-12 py-24
+          lg:grid-cols-2 lg:gap-20
         "
             >
-                {projects[slug]}
-            </h1>
+                {['challenge', 'solution'].map((item, index) => (
+                    <section key={item}>
 
-            <p className="mt-8 text-muted">
-                {t('common.comingSoon')}
-            </p>
-        </section>
+                        <p
+                            className="
+                font-mono text-xs uppercase
+                tracking-widest text-accent-text
+              "
+                        >
+                            0{index + 1}
+                        </p>
+
+                        <h2
+                            className="
+                mt-4 font-display text-4xl
+                font-bold tracking-tight
+              "
+                        >
+                            {t(`portfolio.detail.${item}`)}
+                        </h2>
+
+                        <p
+                            className="
+                mt-6 text-lg leading-relaxed
+                text-muted
+              "
+                        >
+                            {t(`${translationKey}.${item}`)}
+                        </p>
+
+                    </section>
+                ))}
+            </div>
+
+            {/* Key features */}
+
+            <section className="border-y border-border py-16">
+
+                <p
+                    className="
+            font-mono text-xs
+            tracking-widest text-accent-text
+          "
+                >
+                    03
+                </p>
+
+                <h2
+                    className="
+            mt-4 font-display text-4xl
+            font-bold tracking-tight
+          "
+                >
+                    {t('portfolio.detail.features')}
+                </h2>
+
+                <ul className="mt-10 grid gap-4 md:grid-cols-2">
+                    {Array.isArray(features) &&
+                        features.map(feature => (
+                            <li
+                                key={feature}
+                                className="
+                  flex items-center gap-4
+                  rounded-lg border border-border
+                  bg-surface p-5
+                "
+                            >
+                                <Check
+                                    size={20}
+                                    className="shrink-0 text-accent-text"
+                                    aria-hidden="true"
+                                />
+
+                                <span className="text-sm md:text-base">
+                                    {feature}
+                                </span>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            {/* Project gallery */}
+
+            <section className="py-24">
+
+                <p
+                    className="
+            font-mono text-xs
+            tracking-widest text-accent-text
+          "
+                >
+                    04
+                </p>
+
+                <h2
+                    className="
+            mb-10 mt-4 font-display
+            text-4xl font-bold tracking-tight
+          "
+                >
+                    {t('portfolio.detail.gallery')}
+                </h2>
+
+                <div
+                    className="
+            grid grid-cols-1
+            items-start gap-6 md:grid-cols-2
+          "
+                >
+                    {project.gallery.map((image, index) => (
+                        <GalleryImage
+                            key={image}
+                            src={image}
+                            alt={
+                                `${t(`${translationKey}.imageAlt`)} ${index + 1}`
+                            }
+                        />
+                    ))}
+                </div>
+
+            </section>
+
+            {/* Contact CTA */}
+
+            <section
+                className="
+          rounded-xl bg-accent
+          px-8 py-12 text-accent-foreground
+          md:px-12 md:py-16
+        "
+            >
+                <h2
+                    className="
+            max-w-2xl font-display
+            text-4xl font-bold
+            tracking-tight md:text-6xl
+          "
+                >
+                    {t('portfolio.detail.contact')}
+                </h2>
+
+                <Button
+                    href="/#contact"
+                    icon
+                    className="
+            mt-8 !bg-[#101010]
+            !text-[#f5f5ef]
+          "
+                >
+                    {t('portfolio.detail.contactCta')}
+                </Button>
+            </section>
+
+            {/* Next project navigation */}
+
+            {nextProject && (
+                <Link
+                    to={`/projects/${nextProject.slug}`}
+                    className="
+            group mt-20 block
+            border-t border-border pt-10
+          "
+                >
+                    <p
+                        className="
+              font-mono text-xs uppercase
+              tracking-widest text-muted
+            "
+                    >
+                        {t('portfolio.detail.next')} / {nextProject.id}
+                    </p>
+
+                    <div
+                        className="
+              mt-5 flex items-center
+              justify-between gap-6
+            "
+                    >
+                        <h2
+                            className="
+                font-display text-5xl
+                font-bold tracking-tighter
+                transition-colors
+                group-hover:text-accent-text
+                md:text-7xl
+              "
+                        >
+                            {nextProject.name}
+                        </h2>
+
+                        <ArrowUpRight
+                            size={48}
+                            className="
+                shrink-0 text-accent-text
+                transition-transform duration-300
+                group-hover:-translate-y-2
+                group-hover:translate-x-2
+              "
+                            aria-hidden="true"
+                        />
+                    </div>
+                </Link>
+            )}
+
+        </article>
     )
 }

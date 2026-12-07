@@ -1,11 +1,12 @@
 
 import { useTranslation } from 'react-i18next'
+
 import Hero from '../sections/Hero'
+import Projects from '../sections/Projects'
 
 const sections = [
-    { id: 'work', title: 'sections.work' },
-    { id: 'services', title: 'sections.services' },
     { id: 'about', title: 'sections.about' },
+    { id: 'services', title: 'sections.services' },
     { id: 'contact', title: 'sections.contact' },
 ]
 
@@ -15,6 +16,8 @@ export default function Home() {
     return (
         <>
             <Hero />
+
+            <Projects />
 
             {sections.map(({ id, title }) => (
                 <section

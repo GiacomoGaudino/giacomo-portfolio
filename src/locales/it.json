@@ -46,5 +46,98 @@
         "pause": "Metti in pausa l'animazione",
         "play": "Avvia l'animazione",
         "caption": "Materia digitale / Esperienza interattiva"
+    },
+    "portfolio": {
+        "label": "Progetti selezionati",
+        "heading1": "Progettati.",
+        "heading2": "Sviluppati da zero.",
+        "description": "Progetti diversi, esigenze differenti. Un unico approccio: trasformare le idee in soluzioni digitali concrete.",
+        "preview": "Anteprima progetto",
+        "moreProjects": "Vuoi approfondire il mio lavoro?",
+        "github": "Esplora il mio GitHub",
+        "categories": {
+            "website": "Sito web",
+            "ecommerce": "E-commerce",
+            "webapp": "Applicazione web"
+        },
+        "types": {
+            "website": "Progetto web",
+            "personal": "Progetto personale"
+        },
+        "detail": {
+            "back": "Tutti i progetti",
+            "overview": "Panoramica",
+            "role": "Ruolo",
+            "roleValue": "Full Stack Developer",
+            "type": "Tipo di progetto",
+            "technologies": "Tecnologie",
+            "challenge": "La sfida",
+            "solution": "La soluzione",
+            "features": "Funzionalità principali",
+            "gallery": "Il progetto nel dettaglio",
+            "galleryPending": "Le immagini del progetto saranno disponibili prossimamente.",
+            "repository": "Visualizza il codice",
+            "live": "Visita il sito",
+            "next": "Prossimo progetto",
+            "contact": "Hai un progetto simile in mente?",
+            "contactCta": "Parliamone"
+        },
+        "items": {
+            "del-velabro": {
+                "summary": "Sito web per un allevamento cinofilo, con gestione dinamica dei contenuti e pannello amministrativo.",
+                "imageAlt": "Anteprima del sito web Del Velabro",
+                "challenge": "Realizzare un sito web capace di presentare l'identità dell'allevamento attraverso un'esperienza visiva curata, rendendo al contempo semplice la gestione dei contenuti.",
+                "solution": "Ho sviluppato una struttura basata su Laravel e Blade, integrando Filament per la gestione amministrativa dei contenuti. Ho dedicato particolare attenzione alla presentazione delle immagini e all'organizzazione delle informazioni.",
+                "features": [
+                    "Gestione dinamica dei contenuti",
+                    "Pannello amministrativo Filament",
+                    "Hero carousel",
+                    "Ottimizzazione delle immagini WebP",
+                    "Predisposizione SEO"
+                ]
+            },
+            "cartify": {
+                "summary": "Applicazione e-commerce full stack con catalogo, carrello, checkout Stripe e gestione degli ordini.",
+                "imageAlt": "Anteprima dell'applicazione e-commerce Cartify",
+                "challenge": "Sviluppare un e-commerce completo, gestendo sia l'esperienza di acquisto dell'utente sia le operazioni amministrative e la persistenza dei dati.",
+                "solution": "Ho costruito un'applicazione Laravel con database MySQL, carrello basato sulle sessioni e integrazione Stripe Checkout in modalità test. L'architettura MVC separa la logica applicativa dalla presentazione.",
+                "features": [
+                    "Catalogo e gestione dei prodotti",
+                    "Carrello basato sulle sessioni",
+                    "Stripe Checkout in modalità test",
+                    "Autenticazione degli utenti",
+                    "Gestione degli ordini e dei relativi stati",
+                    "Dashboard amministrativa"
+                ]
+            },
+            "taskflow": {
+                "summary": "Applicazione per la gestione delle attività, con autenticazione, dashboard e organizzazione del flusso di lavoro.",
+                "imageAlt": "Anteprima della dashboard di TaskFlow",
+                "challenge": "Creare uno strumento intuitivo per organizzare le attività, monitorarne lo stato e gestire le operazioni quotidiane.",
+                "solution": "Ho sviluppato un'applicazione Laravel basata sul pattern MVC, utilizzando MySQL per la persistenza dei dati e un sistema di autenticazione per proteggere le funzionalità riservate agli utenti.",
+                "features": [
+                    "Autenticazione degli utenti",
+                    "Rotte protette",
+                    "Creazione e modifica delle attività",
+                    "Eliminazione delle attività",
+                    "Gestione degli stati",
+                    "Dashboard di riepilogo"
+                ]
+            },
+            "booknest": {
+                "summary": "Applicazione full stack per la consultazione e la gestione amministrativa di un catalogo librario.",
+                "imageAlt": "Anteprima del catalogo librario BookNest",
+                "challenge": "Organizzare un catalogo di libri con informazioni correlate, permettendo agli utenti di esplorare i contenuti e agli amministratori di gestirli.",
+                "solution": "Ho realizzato un'applicazione Laravel con interfaccia Blade e Tailwind CSS, strutturando il database attraverso relazioni Eloquent e separando l'area pubblica dalle funzionalità amministrative.",
+                "features": [
+                    "Catalogo librario pubblico",
+                    "Ricerca e filtri per autore e genere",
+                    "Gestione amministrativa dei contenuti",
+                    "Operazioni CRUD",
+                    "Caricamento delle copertine",
+                    "Database relazionale"
+                ]
+            }
+        }
     }
 }

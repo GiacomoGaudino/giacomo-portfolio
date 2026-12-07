@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 
 export default function ScrollManager() {
-    const { pathname, hash } = useLocation()
+    const { pathname, hash, key } = useLocation()
 
     useEffect(() => {
         const reducedMotion = window.matchMedia(
@@ -30,7 +30,7 @@ export default function ScrollManager() {
         })
 
         return () => cancelAnimationFrame(frame)
-    }, [pathname, hash])
+    }, [pathname, hash, key])
 
     return null
 }

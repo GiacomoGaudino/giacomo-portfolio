@@ -7,16 +7,26 @@ import Process from '../sections/Process'
 import FAQ from '../sections/FAQ'
 import Contact from '../sections/Contact'
 
+import '../styles/chromatic.css'
+
 export default function Home() {
     return (
-        <>
+        <div className="chromatic-home">
+
             <Hero />
+
             <Projects />
+
             <About />
+
             <Services />
+
             <Process />
+
             <FAQ />
+
             <Contact />
-        </>
+
+        </div>
     )
 }

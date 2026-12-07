@@ -7,6 +7,78 @@ import {
     removeLanguagePrefix,
 } from '../../utils/localizedPath'
 
+const SECTION_ANCHORS = [
+    'work',
+    'about',
+    'services',
+    'process',
+    'faq',
+    'contact',
+]
+
+function scrollToAnchor(element, elementId, reducedMotion) {
+    const behavior = reducedMotion
+        ? 'instant'
+        : 'smooth'
+
+    // Preserve direct navigation to the contact form
+
+    if (elementId === 'contact-form') {
+        element.scrollIntoView({
+            behavior,
+            block: 'start',
+            inline: 'nearest',
+        })
+
+        return
+    }
+
+    // Account for internal section spacing
+    // and the sticky navigation bar
+
+    if (SECTION_ANCHORS.includes(elementId)) {
+        const navbar =
+            document.querySelector('header') ||
+            document.querySelector('nav')
+
+        const navbarHeight =
+            navbar?.getBoundingClientRect().height || 80
+
+        const viewportGap =
+            window.innerWidth < 768 ? 24 : 40
+
+        const sectionPadding =
+            parseFloat(
+                window.getComputedStyle(element).paddingTop
+            ) || 0
+
+        const sectionTop =
+            element.getBoundingClientRect().top +
+            window.scrollY
+
+        const targetPosition =
+            sectionTop +
+            sectionPadding -
+            navbarHeight -
+            viewportGap
+
+        window.scrollTo({
+            top: Math.max(0, targetPosition),
+            behavior,
+        })
+
+        return
+    }
+
+    // Default behavior for other anchors
+
+    element.scrollIntoView({
+        behavior,
+        block: 'start',
+        inline: 'nearest',
+    })
+}
+
 export default function ScrollManager() {
     const {
         pathname,
@@ -62,14 +134,11 @@ export default function ScrollManager() {
                     document.getElementById(elementId)
 
                 if (element) {
-                    element.scrollIntoView({
-                        behavior: reducedMotion
-                            ? 'instant'
-                            : 'smooth',
-
-                        block: 'start',
-                        inline: 'nearest',
-                    })
+                    scrollToAnchor(
+                        element,
+                        elementId,
+                        reducedMotion
+                    )
 
                     return
                 }

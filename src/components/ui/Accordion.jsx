@@ -9,6 +9,8 @@ export default function Accordion({
     const [activeId, setActiveId] = useState(null)
     const accordionId = useId()
 
+    const isServices = variant === 'services'
+
     function toggleItem(id) {
         setActiveId(previous =>
             previous === id ? null : id
@@ -41,15 +43,19 @@ export default function Accordion({
                                 onClick={() =>
                                     toggleItem(item.id)
                                 }
-                                className="
+                                className={`
                                     group relative flex
                                     w-full items-center
-                                    gap-3 py-5 text-left
-                                    sm:py-6
-                                    md:gap-6 md:py-8
-                                "
+                                    gap-3 text-left
+                                    md:gap-6
+
+                                    ${isServices
+                                        ? 'py-5 sm:py-6 md:py-8'
+                                        : 'py-3 sm:py-3.5 md:py-4'
+                                    }
+                                `}
                             >
-                                {variant === 'services' && (
+                                {isServices && (
                                     <span className="
                                         shrink-0 font-mono
                                         text-xs text-accent-text
@@ -72,15 +78,21 @@ export default function Accordion({
                                         font-medium
                                         tracking-tight
                                         transition-colors
-                                        group-hover:text-accent-text
 
-                                        ${variant === 'services'
+                                        ${isServices
                                             ? 'text-xl md:text-3xl lg:text-4xl'
                                             : 'text-lg md:text-xl'
                                         }
 
+                                        ${isServices
+                                            ? 'group-hover:text-accent-text'
+                                            : 'group-hover:text-[var(--section-text,var(--accent-text))]'
+                                        }
+
                                         ${isOpen
-                                            ? 'text-accent-text'
+                                            ? isServices
+                                                ? 'text-accent-text'
+                                                : 'text-[var(--section-text,var(--accent-text))]'
                                             : ''
                                         }
                                     `}>
@@ -101,16 +113,19 @@ export default function Accordion({
                                     )}
                                 </span>
 
-                                <span className="
-                                    flex h-9 w-9 shrink-0
+                                <span className={`
+                                    flex shrink-0
                                     items-center justify-center
                                     rounded-full
                                     border border-border
-                                    text-accent-text
-                                    md:h-11 md:w-11
-                                ">
+
+                                    ${isServices
+                                        ? 'h-9 w-9 md:h-11 md:w-11 text-accent-text'
+                                        : 'h-8 w-8 md:h-9 md:w-9 text-[var(--section-text,var(--accent-text))]'
+                                    }
+                                `}>
                                     <Plus
-                                        size={20}
+                                        size={isServices ? 20 : 18}
                                         aria-hidden="true"
                                         className={`
                                             transition-transform
@@ -146,10 +161,15 @@ export default function Accordion({
                             <div className="
                                 min-h-0 overflow-hidden
                             ">
-                                <div className="
-                                    pb-8 leading-relaxed
-                                    text-muted md:pl-10
-                                ">
+                                <div className={`
+                                    leading-relaxed
+                                    text-muted
+
+                                    ${isServices
+                                        ? 'pb-8 md:pl-10'
+                                        : 'pb-5 md:pr-12'
+                                    }
+                                `}>
                                     {item.content}
                                 </div>
                             </div>

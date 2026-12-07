@@ -1,0 +1,195 @@
+/* ========================================
+   FAQ — DIGITAL ARCHITECTURE
+   ======================================== */
+
+
+/* ========================================
+   01. FAQ COMPOSITION
+   ======================================== */
+
+.faq-composition {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 24px;
+
+    width: 100%;
+
+    margin-inline: auto;
+}
+
+.faq-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ========================================
+   02. GEOMETRIC COMPOSITION
+   ======================================== */
+
+.faq-developer-visual {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.faq-developer-svg {
+    display: block;
+
+    width: 100%;
+    max-width: 340px;
+
+    height: auto;
+
+    overflow: visible;
+}
+
+
+/* ========================================
+   03. DESKTOP
+   ======================================== */
+
+@media (min-width: 1024px) {
+
+    .chromatic-home #faq>.faq-composition {
+        width: 100%;
+        max-width: 1240px;
+    }
+
+    .faq-composition {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1.8fr);
+
+        gap: clamp(32px, 4vw, 64px);
+
+        align-items: stretch;
+    }
+
+    .faq-developer-svg {
+        max-width: 340px;
+    }
+
+    /* Distribute the FAQ rows evenly */
+
+    .faq-content>div {
+        display: flex;
+        flex-direction: column;
+
+        flex: 1;
+    }
+
+    .faq-content>div>div {
+        display: flex;
+        flex-direction: column;
+
+        flex: 1;
+    }
+
+    .faq-content h3 {
+        display: flex;
+        flex: 1;
+    }
+
+    .faq-content h3>button {
+        min-height: 68px;
+
+        height: 100%;
+
+        padding-block: 16px;
+    }
+
+}
+
+
+/* ========================================
+   04. LARGE DESKTOP
+   ======================================== */
+
+@media (min-width: 1280px) {
+
+    .faq-developer-svg {
+        max-width: 380px;
+    }
+
+}
+
+
+/* ========================================
+   05. TABLET
+   ======================================== */
+
+@media (max-width: 1023px) {
+
+    .chromatic-home #faq>.faq-composition {
+        width: 100%;
+        max-width: 780px;
+    }
+
+    .faq-developer-visual {
+        justify-content: center;
+    }
+
+    .faq-developer-svg {
+        max-width: 220px;
+    }
+
+}
+
+
+/* ========================================
+   06. MOBILE
+   ======================================== */
+
+@media (max-width: 639px) {
+
+    .faq-composition {
+        gap: 18px;
+    }
+
+    .faq-developer-svg {
+        max-width: 160px;
+    }
+
+}
+
+
+/* ========================================
+   07. REMOVE OLD DECORATIONS
+   ======================================== */
+
+.chromatic-home #faq::before,
+.chromatic-home #faq::after {
+    display: none;
+    content: none;
+}
+
+
+/* ========================================
+   08. HIGH CONTRAST SUPPORT
+   ======================================== */
+
+@media (forced-colors: active) {
+
+    .faq-developer-visual {
+        display: none;
+    }
+
+    .faq-composition {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}

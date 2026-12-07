@@ -1,0 +1,690 @@
+/* ========================================
+   DIGITAL GRID
+   CHROMATIC LAYERED DESIGN V2
+   ======================================== */
+
+
+/* ========================================
+   01. DESIGN TOKENS
+   ======================================== */
+
+:root {
+    --shape-sage: #a8ad96;
+    --shape-steel: #a5b6ce;
+    --shape-lavender: #b2aacf;
+    --shape-sand: #c6ae96;
+
+    --shape-radius: 28px;
+    --shape-opacity: 0.90;
+}
+
+[data-theme="light"] {
+    --shape-opacity: 0.65;
+}
+
+
+/* ========================================
+   02. HOMEPAGE CONTAINER
+   ======================================== */
+
+.chromatic-home {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+}
+
+
+/* ========================================
+   03. SECTION LAYERING
+   ======================================== */
+
+.chromatic-home :is(#hero,
+    #work,
+    #about,
+    #services,
+    #process,
+    #faq,
+    #contact) {
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* Shared decorative elements */
+
+.chromatic-home :is(#hero,
+    #work,
+    #about,
+    #services,
+    #process,
+    #faq,
+    #contact)::before,
+
+.chromatic-home :is(#hero,
+    #work,
+    #about,
+    #services,
+    #process,
+    #faq,
+    #contact)::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    border-radius: var(--shape-radius);
+
+    pointer-events: none;
+    user-select: none;
+
+    opacity: var(--shape-opacity);
+}
+
+
+/* Hide previous SVG decorations.
+   Preserve colored heading text. */
+
+.chromatic-home .section-geometry {
+    display: none;
+}
+
+
+/* ========================================
+   04. HERO
+   ======================================== */
+
+/*
+   Extend the left shape beyond
+   the 1440px content container.
+*/
+
+.chromatic-home #hero {
+    overflow: visible;
+}
+
+.chromatic-home #hero::before {
+    width: calc(max(0px, (100vw - 1440px) / 2) + 32px);
+
+    height: clamp(130px, 18vw, 250px);
+
+    top: 24%;
+
+    left: calc(min(0px, (1440px - 100vw) / 2) - 12px);
+
+    background: var(--shape-sage);
+
+    border-radius: 0 28px 28px 0;
+
+    transform: none;
+}
+
+.chromatic-home #hero::after {
+    display: none;
+}
+
+
+/* ========================================
+   05. PORTFOLIO SECTION
+   ======================================== */
+
+.chromatic-home #work::before {
+    width: clamp(110px, 15vw, 210px);
+    height: clamp(160px, 22vw, 320px);
+
+    top: 24%;
+    left: -9%;
+
+    background: var(--shape-sage);
+
+    transform: rotate(-5deg);
+}
+
+.chromatic-home #work::after {
+    width: clamp(90px, 12vw, 180px);
+    height: 85px;
+
+    right: -9%;
+    bottom: 0;
+
+    background: var(--shape-sand);
+
+    transform: rotate(4deg);
+}
+
+
+/* ========================================
+   06. PROJECT CARD LAYERING
+   ======================================== */
+
+.chromatic-home .project-card {
+    position: relative;
+    isolation: isolate;
+}
+
+.chromatic-home .project-card::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    border-radius: var(--shape-radius);
+
+    pointer-events: none;
+
+    opacity: var(--shape-opacity);
+}
+
+
+/* Del Velabro */
+
+.chromatic-home .project-card:has(a[href$="/projects/del-velabro"])::before {
+    width: 36%;
+    height: 110px;
+
+    top: -20px;
+    right: -16px;
+
+    background: var(--shape-sand);
+
+    transform: rotate(5deg);
+}
+
+
+/* Cartify */
+
+.chromatic-home .project-card:has(a[href$="/projects/cartify"])::before {
+    width: 42%;
+    height: 120px;
+
+    top: -24px;
+    right: -18px;
+
+    background: var(--shape-lavender);
+
+    transform: rotate(-5deg);
+}
+
+
+/* TaskFlow */
+
+.chromatic-home .project-card:has(a[href$="/projects/taskflow"])::before {
+    width: 34%;
+    height: 150px;
+
+    top: 28px;
+    left: -20px;
+
+    background: var(--shape-steel);
+
+    transform: rotate(-6deg);
+}
+
+
+/* BookNest */
+
+.chromatic-home .project-card:has(a[href$="/projects/booknest"])::before {
+    width: 38%;
+    height: 110px;
+
+    top: -18px;
+    right: -14px;
+
+    background: var(--shape-sage);
+
+    transform: rotate(4deg);
+}
+
+.chromatic-home .project-card>a {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ========================================
+   07. ABOUT SECTION
+   ======================================== */
+
+/*
+   Move the decorative shape upwards.
+   Keep the GitHub link area clean.
+*/
+
+.chromatic-home #about::before {
+    width: clamp(90px, 12vw, 170px);
+    height: clamp(100px, 14vw, 190px);
+
+    top: 0;
+    right: -9%;
+
+    background: var(--shape-sage);
+
+    transform: rotate(-6deg);
+}
+
+
+/* Remove the lower shape */
+
+.chromatic-home #about::after {
+    display: none;
+}
+
+
+/* Remove the square behind the spiral */
+
+.chromatic-home .about-visual::before,
+.chromatic-home .about-visual::after {
+    display: none;
+    content: none;
+}
+
+
+/* Preserve the original spiral */
+
+.chromatic-home .about-visual {
+    position: relative;
+}
+
+
+/* ========================================
+   08. SERVICES AND PRICING
+   ======================================== */
+
+/*
+   Keep the pricing content centered
+   and separated from side decorations.
+*/
+
+.chromatic-home #services> :not(header) {
+    width: 100%;
+    max-width: 1080px;
+
+    margin-inline: auto;
+}
+
+.chromatic-home #services::before {
+    width: clamp(90px, 13vw, 180px);
+    height: clamp(140px, 21vw, 280px);
+
+    left: -6%;
+    top: 35%;
+
+    background: var(--shape-lavender);
+
+    transform: rotate(-5deg);
+}
+
+.chromatic-home #services::after {
+    width: clamp(100px, 15vw, 210px);
+    height: clamp(90px, 12vw, 160px);
+
+    right: -6%;
+    bottom: 10%;
+
+    background: var(--shape-steel);
+
+    transform: rotate(5deg);
+}
+
+
+/* ========================================
+   09. PROCESS SECTION
+   ======================================== */
+
+/*
+   Keep the heading and description clear.
+   Position shapes below the heading.
+*/
+
+.chromatic-home #process::before {
+    width: clamp(100px, 15vw, 210px);
+    height: clamp(90px, 12vw, 160px);
+
+    top: auto;
+    bottom: 8%;
+    right: -10%;
+
+    background: var(--shape-sand);
+
+    transform: rotate(6deg);
+}
+
+.chromatic-home #process::after {
+    width: clamp(70px, 10vw, 140px);
+    height: clamp(90px, 13vw, 180px);
+
+    left: -10%;
+    bottom: 0;
+
+    background: var(--shape-sage);
+
+    transform: rotate(-5deg);
+}
+
+
+/* Keep the description above all shapes */
+
+.chromatic-home #process .section-heading {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ========================================
+   10. FAQ SECTION
+   ======================================== */
+
+/*
+   Narrow the FAQ accordion and center it.
+*/
+
+.chromatic-home #faq> :not(header) {
+    width: 100%;
+    max-width: 1000px;
+
+    margin-inline: auto;
+}
+
+.chromatic-home #faq::before {
+    width: clamp(100px, 13vw, 180px);
+    height: clamp(150px, 20vw, 270px);
+
+    right: -6%;
+    top: 38%;
+
+    background: var(--shape-lavender);
+
+    transform: rotate(6deg);
+}
+
+.chromatic-home #faq::after {
+    width: clamp(90px, 12vw, 170px);
+    height: clamp(70px, 10vw, 130px);
+
+    left: -6%;
+    bottom: 8%;
+
+    background: var(--shape-steel);
+
+    transform: rotate(-4deg);
+}
+
+
+/* ========================================
+   11. CONTACT SECTION
+   ======================================== */
+
+/*
+   Remove section-level decorations.
+   Attach shapes directly to the form.
+*/
+
+.chromatic-home #contact::before,
+.chromatic-home #contact::after {
+    display: none;
+}
+
+
+/* The form remains above the decorations */
+
+.chromatic-home #contact-form {
+    position: relative;
+    z-index: auto;
+
+    isolation: auto;
+
+    overflow: visible;
+}
+
+.chromatic-home #contact-form::before,
+.chromatic-home #contact-form::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    border-radius: var(--shape-radius);
+
+    opacity: var(--shape-opacity);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* Upper right decoration */
+
+.chromatic-home #contact-form::before {
+    width: clamp(100px, 16vw, 220px);
+    height: clamp(110px, 17vw, 240px);
+
+    top: 28px;
+    right: -24px;
+
+    background: var(--shape-sage);
+
+    transform: rotate(5deg);
+}
+
+
+/* Lower right decoration */
+
+.chromatic-home #contact-form::after {
+    width: clamp(110px, 19vw, 260px);
+    height: clamp(90px, 13vw, 180px);
+
+    bottom: -20px;
+    right: -18px;
+
+    background: var(--shape-sand);
+
+    transform: rotate(-4deg);
+}
+
+
+/* ========================================
+   12. DESKTOP CONTENT SAFE AREAS
+   ======================================== */
+
+@media (min-width: 1024px) {
+
+    /*
+       Reserve lateral space for the
+       services and FAQ decorations.
+    */
+
+    .chromatic-home #services> :not(header),
+    .chromatic-home #faq> :not(header) {
+        width: calc(100% - 160px);
+    }
+
+    .chromatic-home #services> :not(header) {
+        max-width: 1080px;
+    }
+
+    .chromatic-home #faq> :not(header) {
+        max-width: 1000px;
+    }
+
+}
+
+
+/* ========================================
+   13. TABLET REFINEMENTS
+   ======================================== */
+
+@media (min-width: 640px) and (max-width: 1023px) {
+
+    :root {
+        --shape-radius: 22px;
+    }
+
+    .chromatic-home #hero::before {
+        width: 24px;
+    }
+
+    .chromatic-home #about::before {
+        top: 0;
+        right: -12%;
+    }
+
+    .chromatic-home #services> :not(header),
+    .chromatic-home #faq> :not(header) {
+        width: calc(100% - 64px);
+    }
+
+    .chromatic-home #services::before,
+    .chromatic-home #faq::after {
+        left: -12%;
+    }
+
+    .chromatic-home #services::after,
+    .chromatic-home #faq::before {
+        right: -12%;
+    }
+
+    .chromatic-home .project-card::before {
+        max-height: 100px;
+    }
+
+    .chromatic-home #contact-form::before {
+        right: -16px;
+    }
+
+    .chromatic-home #contact-form::after {
+        right: -12px;
+        bottom: -12px;
+    }
+
+}
+
+
+/* ========================================
+   14. MOBILE REFINEMENTS
+   ======================================== */
+
+@media (max-width: 639px) {
+
+    :root {
+        --shape-radius: 18px;
+        --shape-opacity: 0.75;
+    }
+
+    [data-theme="light"] {
+        --shape-opacity: 0.50;
+    }
+
+
+    /* Hero: keep the shape at the edge */
+
+    .chromatic-home #hero::before {
+        width: 24px;
+        height: 110px;
+
+        top: 12%;
+        left: -12px;
+
+        border-radius: 0 18px 18px 0;
+    }
+
+
+    /* Smaller decorative shapes */
+
+    .chromatic-home :is(#work,
+        #about,
+        #services,
+        #process,
+        #faq)::before,
+
+    .chromatic-home :is(#work,
+        #services,
+        #process,
+        #faq)::after {
+        width: 68px;
+        height: 110px;
+    }
+
+
+    /* Keep shapes at the viewport edges */
+
+    .chromatic-home #work::before,
+    .chromatic-home #services::before,
+    .chromatic-home #process::after,
+    .chromatic-home #faq::after {
+        left: -58px;
+    }
+
+    .chromatic-home #work::after,
+    .chromatic-home #about::before,
+    .chromatic-home #services::after,
+    .chromatic-home #process::before,
+    .chromatic-home #faq::before {
+        right: -58px;
+    }
+
+
+    /* Preserve usable mobile content width */
+
+    .chromatic-home #services> :not(header),
+    .chromatic-home #faq> :not(header) {
+        width: 100%;
+        max-width: none;
+    }
+
+
+    /* Project decorations */
+
+    .chromatic-home .project-card::before {
+        max-height: 70px;
+        opacity: 0.65;
+    }
+
+    .chromatic-home .project-card:has(a[href$="/projects/del-velabro"])::before,
+
+    .chromatic-home .project-card:has(a[href$="/projects/cartify"])::before,
+
+    .chromatic-home .project-card:has(a[href$="/projects/booknest"])::before {
+        top: -10px;
+        right: -8px;
+    }
+
+    .chromatic-home .project-card:has(a[href$="/projects/taskflow"])::before {
+        left: -8px;
+    }
+
+
+    /* Contact form decorations */
+
+    .chromatic-home #contact-form::before {
+        width: 80px;
+        height: 110px;
+
+        top: 24px;
+        right: -12px;
+    }
+
+    .chromatic-home #contact-form::after {
+        width: 110px;
+        height: 80px;
+
+        right: -10px;
+        bottom: -12px;
+    }
+
+}
+
+
+/* ========================================
+   15. ACCESSIBILITY
+   ======================================== */
+
+@media (forced-colors: active) {
+
+    .chromatic-home section::before,
+    .chromatic-home section::after,
+    .chromatic-home .project-card::before,
+    .chromatic-home #contact-form::before,
+    .chromatic-home #contact-form::after {
+        display: none;
+    }
+
+}

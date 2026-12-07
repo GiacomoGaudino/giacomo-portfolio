@@ -5,6 +5,9 @@ import RevealSection from '../components/ui/RevealSection'
 import SectionHeading from '../components/ui/SectionHeading'
 import Accordion from '../components/ui/Accordion'
 import Button from '../components/ui/Button'
+import FAQGeometry from '../components/ui/FAQGeometry'
+
+import '../styles/faq-geometry.css'
 
 const questionIds = [
     'price',
@@ -22,12 +25,14 @@ export default function FAQ() {
 
     const items = questionIds.map(id => ({
         id,
+
         title: t(`faq.items.${id}.question`),
 
         content: (
             <p className="
-        max-w-3xl text-base leading-relaxed
-      ">
+                max-w-3xl
+                text-base leading-relaxed
+            ">
                 {t(`faq.items.${id}.answer`)}
             </p>
         ),
@@ -43,16 +48,19 @@ export default function FAQ() {
                 accent={t('faq.heading2')}
             />
 
-            <div className="
-        grid gap-12 lg:grid-cols-12
-      ">
+            <div className="faq-composition">
+
+                {/* Introduction and decorative geometry */}
 
                 <div className="
-          section-reveal lg:col-span-4
-        ">
+                    section-reveal
+                    flex min-w-0 flex-col
+                ">
+
                     <p className="
-            max-w-sm leading-relaxed text-muted
-          ">
+                        max-w-sm
+                        leading-relaxed text-muted
+                    ">
                         {t('faq.description')}
                     </p>
 
@@ -60,15 +68,29 @@ export default function FAQ() {
                         href="/#contact-form"
                         variant="secondary"
                         icon
-                        className="mt-6"
+                        className="mt-6 self-start"
                     >
                         {t('faq.cta')}
                     </Button>
+
+                    {/* Developer-inspired composition */}
+
+                    <div className="
+                        mt-8 lg:mt-12
+                        w-full
+                    ">
+                        <FAQGeometry />
+                    </div>
+
                 </div>
 
+                {/* FAQ accordion */}
+
                 <div className="
-          section-reveal min-w-0 lg:col-span-8
-        ">
+                    faq-content
+                    section-reveal
+                    min-w-0
+                ">
                     <Accordion items={items} />
                 </div>
 

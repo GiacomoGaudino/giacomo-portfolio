@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* ========================================
+   01. DESIGN TOKENS
+   ======================================== */
+
 :root {
   font-family: "Inter Variable", sans-serif;
 
@@ -7,43 +11,100 @@
   --surface: #1c1c1e;
   --foreground: #f5f5ef;
   --muted: #909090;
+
+  /* Primary brand */
+
   --accent: #c6f85d;
   --accent-text: #c6f85d;
   --accent-foreground: #101010;
+
   --border: #303030;
+
+  /* Chromatic palette */
+
+  --sage: #a8ad96;
+  --steel: #a5b6ce;
+  --lavender: #b2aacf;
+  --sand: #c6ae96;
+
+  /* Accessible text variants */
+
+  --sage-text: #a8ad96;
+  --steel-text: #a5b6ce;
+  --lavender-text: #b2aacf;
+  --sand-text: #c6ae96;
+
+  /* Layout */
 
   --container-width: 1440px;
 
+  --section-padding: 36px;
+  --section-heading-gap: 24px;
+
   color-scheme: dark;
 }
+
+
+/* ========================================
+   02. LIGHT THEME
+   ======================================== */
 
 [data-theme="light"] {
   --background: #f5f5ef;
   --surface: #ffffff;
   --foreground: #101010;
   --muted: #656565;
+
   --accent: #c6f85d;
   --accent-text: #446500;
   --accent-foreground: #101010;
+
   --border: #deded5;
+
+  --sage-text: #505941;
+  --steel-text: #405774;
+  --lavender-text: #61527e;
+  --sand-text: #79583e;
 
   color-scheme: light;
 }
+
+
+/* ========================================
+   03. TAILWIND THEME
+   ======================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-foreground: var(--accent-foreground);
+
   --color-border: var(--border);
+
+  --color-sage: var(--sage);
+  --color-steel: var(--steel);
+  --color-lavender: var(--lavender);
+  --color-sand: var(--sand);
+
+  --color-sage-text: var(--sage-text);
+  --color-steel-text: var(--steel-text);
+  --color-lavender-text: var(--lavender-text);
+  --color-sand-text: var(--sand-text);
 
   --font-display: "Space Grotesk Variable", sans-serif;
   --font-body: "Inter Variable", sans-serif;
   --font-mono: "JetBrains Mono Variable", monospace;
 }
+
+
+/* ========================================
+   04. GLOBAL STYLES
+   ======================================== */
 
 html {
   scroll-behavior: smooth;
@@ -53,8 +114,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+
   background: var(--background);
   color: var(--foreground);
+
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -63,6 +126,7 @@ body {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button {
@@ -79,6 +143,317 @@ button {
   color: var(--accent-foreground);
 }
 
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+
+/* ========================================
+   05. RESPONSIVE SPACING
+   ======================================== */
+
+@media (min-width: 640px) {
+  :root {
+    --section-padding: 44px;
+    --section-heading-gap: 28px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-padding: 52px;
+    --section-heading-gap: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-padding: 64px;
+    --section-heading-gap: 36px;
+  }
+}
+
+
+/* ========================================
+   06. NAVBAR BRAND LOGO
+   ======================================== */
+
+header.sticky>nav>a:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  align-self: center;
+
+  flex-shrink: 0;
+
+  padding: 0;
+}
+
+header.sticky>nav>a:first-child>svg {
+  display: block;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  header.sticky>nav>a:first-child>svg {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (min-width: 1024px) {
+  header.sticky>nav>a:first-child>svg {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+
+/* ========================================
+   07. CHROMATIC SECTIONS
+   ======================================== */
+
+#work,
+#about,
+#services,
+#process,
+#faq,
+#contact {
+  --section-color: var(--accent);
+  --section-text: var(--accent-text);
+
+  padding-block: var(--section-padding);
+}
+
+
+/* Portfolio */
+
+#work {
+  --section-color: var(--lavender);
+  --section-text: var(--lavender-text);
+}
+
+
+/* About */
+
+#about {
+  --section-color: var(--sage);
+  --section-text: var(--sage-text);
+}
+
+
+/* Services */
+
+#services {
+  --section-color: var(--steel);
+  --section-text: var(--steel-text);
+}
+
+
+/* Process */
+
+#process {
+  --section-color: var(--sand);
+  --section-text: var(--sand-text);
+}
+
+
+/* Frequently asked questions */
+
+#faq {
+  --section-color: var(--lavender);
+  --section-text: var(--lavender-text);
+}
+
+
+/* Contact */
+
+#contact {
+  --section-color: var(--accent);
+  --section-text: var(--accent-text);
+}
+
+
+/* ========================================
+   08. COMPACT HERO
+   ======================================== */
+
+#hero {
+  min-height: auto;
+
+  padding-top: 40px;
+  padding-bottom: 36px;
+}
+
+#hero>div:last-child {
+  margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+  #hero {
+    padding-top: 48px;
+    padding-bottom: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #hero {
+    min-height: calc(82svh - 80px);
+
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  #hero>div:last-child {
+    margin-top: 40px;
+  }
+}
+
+
+/* ========================================
+   09. SECTION HEADINGS
+   ======================================== */
+
+.section-heading {
+  position: relative;
+
+  isolation: isolate;
+
+  margin-bottom: var(--section-heading-gap);
+}
+
+.section-heading-label {
+  color: var(--section-text, var(--accent-text));
+}
+
+.section-heading-accent {
+  color: var(--section-text, var(--accent-text));
+}
+
+.section-heading-content {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ========================================
+   10. DECORATIVE GEOMETRY
+   ======================================== */
+
+.section-geometry {
+  position: absolute;
+
+  top: -12px;
+  right: 0;
+
+  width: 84px;
+  height: 84px;
+
+  color: var(--section-color, var(--accent));
+
+  opacity: 0.22;
+
+  pointer-events: none;
+  user-select: none;
+
+  z-index: 0;
+}
+
+@media (min-width: 768px) {
+  .section-geometry {
+    top: -24px;
+    right: 0;
+
+    width: 140px;
+    height: 140px;
+
+    opacity: 0.20;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-geometry {
+    top: -30px;
+    right: 8%;
+
+    width: 190px;
+    height: 190px;
+
+    opacity: 0.18;
+  }
+}
+
+[data-theme="light"] .section-geometry {
+  color: var(--section-text);
+
+  opacity: 0.12;
+}
+
+
+/* ========================================
+   11. PROJECT CARD ACCENTS
+   ======================================== */
+
+.project-card-category {
+  color: var(--project-color);
+}
+
+.project-card-title {
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .project-card-title {
+  color: var(--project-color);
+}
+
+[data-theme="light"] .project-card-category {
+  color: var(--project-text-color);
+}
+
+[data-theme="light"] .project-card:hover .project-card-title {
+  color: var(--project-text-color);
+}
+
+.project-card-action {
+  background-color: var(--project-color);
+  color: #101010;
+}
+
+.project-card .project-curtain {
+  background-color: var(--project-color);
+}
+
+
+/* ========================================
+   12. EXISTING ABOUT GEOMETRY
+   ======================================== */
+
+#about .about-geometry {
+  color: var(--section-color);
+}
+
+#about .about-geometry [stroke="currentColor"] {
+  stroke: var(--section-color);
+}
+
+[data-theme="light"] #about .about-geometry {
+  color: var(--section-text);
+}
+
+[data-theme="light"] #about .about-geometry [stroke="currentColor"] {
+  stroke: var(--section-text);
+}
+
+
+/* ========================================
+   13. REDUCED MOTION
+   ======================================== */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -90,13 +465,4 @@ button {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-section[id] {
-  scroll-margin-top: 100px;
-}
-
-button,
-a {
-  touch-action: manipulation;
 }

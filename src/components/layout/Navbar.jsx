@@ -1,3 +1,4 @@
+
 import { removeLanguagePrefix } from '../../utils/localizedPath'
 
 import { useState, useEffect, useRef } from 'react'
@@ -12,6 +13,7 @@ import { useGSAP } from '@gsap/react'
 import Button from '../ui/Button'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
+import BrandLogo from '../ui/BrandLogo'
 
 import useActiveSection from '../../hooks/useActiveSection'
 
@@ -26,8 +28,13 @@ const navigation = [
 
 export default function Navbar() {
 
-    const { t } = useTranslation()
+    const { t, i18n } = useTranslation()
     const location = useLocation()
+
+    const homeLabel =
+        i18n.resolvedLanguage === 'en'
+            ? 'Giacomo - Go to homepage'
+            : 'Giacomo - Vai alla homepage'
 
     const activeSection = useActiveSection(
         removeLanguagePrefix(location.pathname) === '/'
@@ -179,14 +186,23 @@ export default function Navbar() {
 
                 <Link
                     to="/"
+                    aria-label={homeLabel}
                     className="
-                        shrink-0 font-display
-                        text-xl font-bold
-                        tracking-tighter
-                        sm:text-2xl
+                        group inline-flex shrink-0
+                        items-center justify-center
+                        rounded-md p-1
                     "
                 >
-                    giacomo<span className="text-accent-text">.</span>
+                    <BrandLogo
+                        size={44}
+                        className="
+                            h-9 w-9
+                            sm:h-11 sm:w-11
+                            transition-transform
+                            duration-300
+                            motion-safe:group-hover:scale-105
+                        "
+                    />
                 </Link>
 
                 {/* Desktop navigation */}
@@ -202,7 +218,11 @@ export default function Navbar() {
                             href.split('#')[1]
 
                         const isActive =
-                            activeSection === (sectionId === 'contact-form' ? 'contact' : sectionId)
+                            activeSection === (
+                                sectionId === 'contact-form'
+                                    ? 'contact'
+                                    : sectionId
+                            )
 
                         return (
                             <Link
@@ -341,7 +361,11 @@ export default function Navbar() {
                             href.split('#')[1]
 
                         const isActive =
-                            activeSection === (sectionId === 'contact-form' ? 'contact' : sectionId)
+                            activeSection === (
+                                sectionId === 'contact-form'
+                                    ? 'contact'
+                                    : sectionId
+                            )
 
                         return (
                             <Link

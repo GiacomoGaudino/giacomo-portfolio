@@ -1,5 +1,6 @@
 
 import { useRef } from 'react'
+
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -27,8 +28,8 @@ export default function RevealSection({
                     .forEach(element => {
                         gsap.from(element, {
                             opacity: 0,
-                            y: 30,
-                            duration: 0.8,
+                            y: 20,
+                            duration: 0.65,
                             ease: 'power3.out',
 
                             scrollTrigger: {
@@ -43,6 +44,7 @@ export default function RevealSection({
         )
 
         return () => media.revert()
+
     }, {
         scope: sectionRef,
     })
@@ -54,10 +56,14 @@ export default function RevealSection({
             className={`
                 mx-auto max-w-[1440px]
                 border-t border-border
-                px-5 py-16
-                sm:px-6 sm:py-20
-                md:px-10 md:py-24
-                lg:px-12 lg:py-32
+
+                px-5
+                py-[var(--section-padding)]
+
+                sm:px-6
+                md:px-10
+                lg:px-12
+
                 ${className}
             `}
         >

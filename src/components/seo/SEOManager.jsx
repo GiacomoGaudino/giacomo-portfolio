@@ -6,74 +6,122 @@ import { useTranslation } from 'react-i18next'
 import { getProjectBySlug } from '../../data/projects'
 import { site } from '../../config/site'
 
-const SITE_NAME = 'Giacomo'
+/* ========================================
+   SEO CONFIGURATION
+   ======================================== */
 
-const SITE_URL = (
-    import.meta.env.VITE_SITE_URL || ''
-).replace(/\/+$/, '')
+const SITE_NAME = 'Giacomo Gaudino'
+
+const DEFAULT_SEO_IMAGE =
+    '/images/brand/og-image.jpg'
 
 const SEO_IMAGE =
-    import.meta.env.VITE_SEO_IMAGE || ''
+    import.meta.env.VITE_SEO_IMAGE ||
+    DEFAULT_SEO_IMAGE
+
+function normalizeSiteUrl(value) {
+    if (!value) return ''
+
+    try {
+        const url = new URL(value.trim())
+
+        if (!['http:', 'https:'].includes(url.protocol)) {
+            return ''
+        }
+
+        if (url.username || url.password) {
+            return ''
+        }
+
+        return url.origin
+
+    } catch {
+        return ''
+    }
+}
+
+const SITE_URL = normalizeSiteUrl(
+    import.meta.env.VITE_SITE_URL
+)
+
+const IS_PRODUCTION =
+    import.meta.env.PROD
+
+
+/* ========================================
+   LOCALIZED SEO COPY
+   ======================================== */
 
 const translations = {
     it: {
         homeTitle:
-            'Giacomo | Sviluppatore Web Freelance',
+            'Giacomo Gaudino | Sviluppatore Web Freelance',
 
         homeDescription:
             'Sviluppatore web freelance specializzato in landing page, siti web professionali, e-commerce e applicazioni web personalizzate.',
 
         projectSuffix:
-            'Case Study | Giacomo',
+            'Case Study | Giacomo Gaudino',
 
         projectDescription:
             'Scopri il progetto, le tecnologie utilizzate e il processo di sviluppo.',
 
         privacyTitle:
-            'Informativa sulla privacy | Giacomo',
+            'Informativa sulla privacy | Giacomo Gaudino',
 
         privacyDescription:
             'Informazioni sul trattamento dei dati personali.',
 
         notFoundTitle:
-            'Pagina non trovata | Giacomo',
+            'Pagina non trovata | Giacomo Gaudino',
 
         notFoundDescription:
             'La pagina richiesta non è disponibile.',
 
         jobTitle:
             'Sviluppatore Web Freelance',
+
+        imageAlt:
+            'Giacomo Gaudino, sviluppatore web freelance. Good design. Better code. Logo Digital Grid e sfera digitale di particelle.',
     },
 
     en: {
         homeTitle:
-            'Giacomo | Freelance Web Developer',
+            'Giacomo Gaudino | Freelance Web Developer',
 
         homeDescription:
             'Freelance web developer specializing in landing pages, professional websites, e-commerce and custom web applications.',
 
         projectSuffix:
-            'Case Study | Giacomo',
+            'Case Study | Giacomo Gaudino',
 
         projectDescription:
             'Explore the project, its technology stack and development process.',
 
         privacyTitle:
-            'Privacy Policy | Giacomo',
+            'Privacy Policy | Giacomo Gaudino',
 
         privacyDescription:
             'Information about personal data processing.',
 
         notFoundTitle:
-            'Page Not Found | Giacomo',
+            'Page Not Found | Giacomo Gaudino',
 
         notFoundDescription:
             'The requested page is not available.',
 
         jobTitle:
             'Freelance Web Developer',
+
+        imageAlt:
+            'Giacomo Gaudino, freelance web developer. Good design. Better code. Digital Grid logo and digital particle sphere.',
     },
 }
+
+
+/* ========================================
+   ROUTE RESOLUTION
+   ======================================== */
 
 function getPageInfo(pathname, fallbackLanguage) {
     const segments = pathname
@@ -93,7 +141,8 @@ function getPageInfo(pathname, fallbackLanguage) {
         ? `/${segments.join('/')}`
         : '/'
 
-    const isHome = segments.length === 0
+    const isHome =
+        segments.length === 0
 
     const isPrivacy =
         segments.length === 1 &&
@@ -115,15 +164,34 @@ function getPageInfo(pathname, fallbackLanguage) {
 }
 
 function getLocalizedUrl(path, language) {
+    if (!SITE_URL) return ''
+
     return `${SITE_URL}/${language}${path}`
 }
 
+
+/* ========================================
+   META TAG MANAGEMENT
+   ======================================== */
+
 function setMeta(attribute, key, content) {
-    let element = document.head.querySelector(
+    const elements = document.head.querySelectorAll(
         `meta[${attribute}="${key}"]`
     )
 
-    if (!content) {
+    let element = elements[0]
+
+    elements.forEach((item, index) => {
+        if (index > 0) {
+            item.remove()
+        }
+    })
+
+    if (
+        content === undefined ||
+        content === null ||
+        content === ''
+    ) {
         element?.remove()
         return
     }
@@ -136,13 +204,29 @@ function setMeta(attribute, key, content) {
         document.head.appendChild(element)
     }
 
-    element.setAttribute('content', content)
+    element.setAttribute(
+        'content',
+        String(content)
+    )
 }
 
+
+/* ========================================
+   CANONICAL URL
+   ======================================== */
+
 function setCanonical(url) {
-    let element = document.head.querySelector(
+    const elements = document.head.querySelectorAll(
         'link[rel="canonical"]'
     )
+
+    let element = elements[0]
+
+    elements.forEach((item, index) => {
+        if (index > 0) {
+            item.remove()
+        }
+    })
 
     if (!url) {
         element?.remove()
@@ -151,6 +235,7 @@ function setCanonical(url) {
 
     if (!element) {
         element = document.createElement('link')
+
         element.rel = 'canonical'
 
         document.head.appendChild(element)
@@ -159,12 +244,17 @@ function setCanonical(url) {
     element.href = url
 }
 
+
+/* ========================================
+   INTERNATIONAL SEO
+   ======================================== */
+
 function setAlternateLanguages(path, enabled) {
     document.head
-        .querySelectorAll('link[data-site-hreflang]')
+        .querySelectorAll('link[rel="alternate"][hreflang]')
         .forEach(element => element.remove())
 
-    if (!enabled) return
+    if (!enabled || !SITE_URL) return
 
     const alternatives = [
         {
@@ -198,6 +288,11 @@ function setAlternateLanguages(path, enabled) {
     })
 }
 
+
+/* ========================================
+   STRUCTURED DATA
+   ======================================== */
+
 function setStructuredData(data) {
     let element = document.getElementById(
         'site-structured-data'
@@ -221,20 +316,37 @@ function setStructuredData(data) {
         JSON.stringify(data)
 }
 
-function resolveImage() {
-    if (!SITE_URL || !SEO_IMAGE) {
-        return ''
-    }
 
+/* ========================================
+   SOCIAL IMAGE RESOLUTION
+   ======================================== */
+
+function resolveImage() {
     try {
-        return new URL(
+        const baseUrl =
+            SITE_URL ||
+            window.location.origin
+
+        const url = new URL(
             SEO_IMAGE,
-            `${SITE_URL}/`
-        ).href
+            `${baseUrl}/`
+        )
+
+        if (!['http:', 'https:'].includes(url.protocol)) {
+            return ''
+        }
+
+        return url.href
+
     } catch {
         return ''
     }
 }
+
+
+/* ========================================
+   SEO MANAGER
+   ======================================== */
 
 export default function SEOManager() {
     const { pathname } = useLocation()
@@ -260,8 +372,15 @@ export default function SEOManager() {
         const translate =
             i18n.getFixedT(language)
 
+        const isKnownPage =
+            isHome ||
+            isPrivacy ||
+            Boolean(project)
+
         let title
         let description
+
+        /* Resolve page metadata */
 
         if (isHome) {
             title = copy.homeTitle
@@ -288,31 +407,63 @@ export default function SEOManager() {
             description = copy.notFoundDescription
         }
 
+
+        /* Indexing configuration */
+
         const indexable =
+            IS_PRODUCTION &&
             Boolean(SITE_URL) &&
             (isHome || Boolean(project))
 
-        const canonical = indexable
-            ? getLocalizedUrl(path, language)
-            : ''
+        const canonical =
+            SITE_URL && isKnownPage
+                ? getLocalizedUrl(path, language)
+                : ''
 
-        const image = resolveImage()
+        const image =
+            isKnownPage
+                ? resolveImage()
+                : ''
+
+        const isDefaultImage =
+            SEO_IMAGE === DEFAULT_SEO_IMAGE
+
+        const locale =
+            language === 'it'
+                ? 'it_IT'
+                : 'en_US'
+
+        const alternateLocale =
+            language === 'it'
+                ? 'en_US'
+                : 'it_IT'
+
+
+        /* Document metadata */
 
         document.title = title
 
         document.documentElement.lang =
             language
 
-        // Essential metadata
-
-        setMeta('name', 'description', description)
+        setMeta(
+            'name',
+            'description',
+            description
+        )
 
         setMeta(
             'name',
             'robots',
             indexable
-                ? 'index, follow'
+                ? 'index, follow, max-image-preview:large'
                 : 'noindex, follow'
+        )
+
+        setMeta(
+            'name',
+            'author',
+            SITE_NAME
         )
 
         setCanonical(canonical)
@@ -322,9 +473,14 @@ export default function SEOManager() {
             indexable
         )
 
-        // Open Graph
 
-        setMeta('property', 'og:title', title)
+        /* Open Graph */
+
+        setMeta(
+            'property',
+            'og:title',
+            title
+        )
 
         setMeta(
             'property',
@@ -347,15 +503,71 @@ export default function SEOManager() {
         setMeta(
             'property',
             'og:locale',
-            language === 'it'
-                ? 'it_IT'
-                : 'en_US'
+            locale
         )
 
-        setMeta('property', 'og:url', canonical)
-        setMeta('property', 'og:image', image)
+        setMeta(
+            'property',
+            'og:locale:alternate',
+            isKnownPage
+                ? alternateLocale
+                : ''
+        )
 
-        // Twitter cards
+        setMeta(
+            'property',
+            'og:url',
+            canonical
+        )
+
+        setMeta(
+            'property',
+            'og:image',
+            image
+        )
+
+        setMeta(
+            'property',
+            'og:image:secure_url',
+            image.startsWith('https://')
+                ? image
+                : ''
+        )
+
+        setMeta(
+            'property',
+            'og:image:type',
+            image && isDefaultImage
+                ? 'image/jpeg'
+                : ''
+        )
+
+        setMeta(
+            'property',
+            'og:image:width',
+            image && isDefaultImage
+                ? '1200'
+                : ''
+        )
+
+        setMeta(
+            'property',
+            'og:image:height',
+            image && isDefaultImage
+                ? '630'
+                : ''
+        )
+
+        setMeta(
+            'property',
+            'og:image:alt',
+            image && isDefaultImage
+                ? copy.imageAlt
+                : ''
+        )
+
+
+        /* Twitter / X cards */
 
         setMeta(
             'name',
@@ -383,7 +595,16 @@ export default function SEOManager() {
             image
         )
 
-        // Structured data
+        setMeta(
+            'name',
+            'twitter:image:alt',
+            image && isDefaultImage
+                ? copy.imageAlt
+                : ''
+        )
+
+
+        /* Structured data */
 
         const sameAs = [
             site.github,
@@ -394,32 +615,92 @@ export default function SEOManager() {
             setStructuredData({
                 '@context': 'https://schema.org',
 
-                '@type': 'Person',
+                '@graph': [
+                    {
+                        '@type': 'Person',
 
-                '@id': `${SITE_URL}/#person`,
+                        '@id': `${SITE_URL}/#person`,
 
-                name: SITE_NAME,
+                        name: SITE_NAME,
 
-                url: canonical,
+                        url: getLocalizedUrl('/', 'it'),
 
-                jobTitle: copy.jobTitle,
+                        jobTitle: copy.jobTitle,
 
-                description:
-                    copy.homeDescription,
+                        description:
+                            copy.homeDescription,
 
-                ...(sameAs.length
-                    ? { sameAs }
-                    : {}),
+                        ...(sameAs.length
+                            ? { sameAs }
+                            : {}),
 
-                knowsAbout: [
-                    'Web Development',
-                    'JavaScript',
-                    'React',
-                    'Laravel',
-                    'PHP',
-                    'Web Design',
+                        knowsAbout: [
+                            'Web Development',
+                            'HTML',
+                            'CSS',
+                            'JavaScript',
+                            'React',
+                            'Vue.js',
+                            'Laravel',
+                            'PHP',
+                            'MySQL',
+                            'Web Design',
+                            'E-commerce',
+                        ],
+                    },
+
+                    {
+                        '@type': 'WebSite',
+
+                        '@id': `${SITE_URL}/#website`,
+
+                        url: `${SITE_URL}/`,
+
+                        name: SITE_NAME,
+
+                        description:
+                            copy.homeDescription,
+
+                        inLanguage: [
+                            'it-IT',
+                            'en',
+                        ],
+
+                        publisher: {
+                            '@id':
+                                `${SITE_URL}/#person`,
+                        },
+                    },
+
+                    {
+                        '@type': 'WebPage',
+
+                        '@id': `${canonical}#webpage`,
+
+                        url: canonical,
+
+                        name: title,
+
+                        description,
+
+                        inLanguage:
+                            language === 'it'
+                                ? 'it-IT'
+                                : 'en',
+
+                        isPartOf: {
+                            '@id':
+                                `${SITE_URL}/#website`,
+                        },
+
+                        about: {
+                            '@id':
+                                `${SITE_URL}/#person`,
+                        },
+                    },
                 ],
             })
+
         } else {
             setStructuredData(null)
         }

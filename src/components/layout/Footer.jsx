@@ -13,6 +13,8 @@ import {
     ArrowUpRight,
 } from 'lucide-react'
 
+import BrandLogo from '../ui/BrandLogo'
+
 import { site, getWhatsAppUrl } from '../../config/site'
 
 const navigation = [
@@ -25,7 +27,12 @@ const navigation = [
 ]
 
 export default function Footer() {
-    const { t } = useTranslation()
+    const { t, i18n } = useTranslation()
+
+    const homeLabel =
+        i18n.resolvedLanguage === 'en'
+            ? 'Giacomo - Go to homepage'
+            : 'Giacomo - Vai alla homepage'
 
     const whatsappUrl = getWhatsAppUrl(
         t('contact.whatsappMessage')
@@ -58,25 +65,38 @@ export default function Footer() {
         <footer className="border-t border-border bg-surface">
 
             <div className="
-        mx-auto max-w-[1440px]
-        px-6 pb-24 pt-16 md:px-12
-      ">
+                mx-auto max-w-[1440px]
+                px-6 pb-24 pt-16 md:px-12
+            ">
 
                 <div className="
-          grid gap-12
-          md:grid-cols-2 lg:grid-cols-12
-        ">
+                    grid gap-12
+                    md:grid-cols-2 lg:grid-cols-12
+                ">
+
+                    {/* Brand identity */}
 
                     <div className="lg:col-span-6">
 
                         <Link
                             to="/"
+                            aria-label={homeLabel}
                             className="
-                font-display text-5xl
-                font-bold tracking-tighter
-              "
+                                group inline-flex
+                                items-center
+                                justify-center
+                                rounded-md
+                            "
                         >
-                            giacomo<span className="text-accent-text">.</span>
+                            <BrandLogo
+                                size={64}
+                                className="
+                                    h-16 w-16
+                                    transition-transform
+                                    duration-300
+                                    motion-safe:group-hover:scale-105
+                                "
+                            />
                         </Link>
 
                         <p className="mt-4 text-sm text-muted">
@@ -84,20 +104,22 @@ export default function Footer() {
                         </p>
 
                         <p className="
-              mt-6 max-w-sm text-sm
-              leading-relaxed text-muted
-            ">
+                            mt-6 max-w-sm text-sm
+                            leading-relaxed text-muted
+                        ">
                             {t('footer.description')}
                         </p>
 
                     </div>
 
+                    {/* Navigation */}
+
                     <div className="lg:col-span-3">
 
                         <h2 className="
-              font-mono text-xs uppercase
-              tracking-widest text-accent-text
-            ">
+                            font-mono text-xs uppercase
+                            tracking-widest text-accent-text
+                        ">
                             {t('footer.navigation')}
                         </h2>
 
@@ -107,10 +129,10 @@ export default function Footer() {
                                     <Link
                                         to={`/#${item.id}`}
                                         className="
-                      text-sm text-muted
-                      transition-colors
-                      hover:text-accent-text
-                    "
+                                            text-sm text-muted
+                                            transition-colors
+                                            hover:text-accent-text
+                                        "
                                     >
                                         {t(item.label)}
                                     </Link>
@@ -120,12 +142,14 @@ export default function Footer() {
 
                     </div>
 
+                    {/* Social links */}
+
                     <div className="lg:col-span-3">
 
                         <h2 className="
-              font-mono text-xs uppercase
-              tracking-widest text-accent-text
-            ">
+                            font-mono text-xs uppercase
+                            tracking-widest text-accent-text
+                        ">
                             {t('footer.connect')}
                         </h2>
 
@@ -140,13 +164,16 @@ export default function Footer() {
                                         }
                                         rel="noopener noreferrer"
                                         className="
-                      inline-flex items-center gap-3
-                      text-sm text-muted
-                      transition-colors
-                      hover:text-accent-text
-                    "
+                                            inline-flex items-center gap-3
+                                            text-sm text-muted
+                                            transition-colors
+                                            hover:text-accent-text
+                                        "
                                     >
-                                        <Icon size={17} aria-hidden="true" />
+                                        <Icon
+                                            size={17}
+                                            aria-hidden="true"
+                                        />
 
                                         {label}
 
@@ -163,11 +190,13 @@ export default function Footer() {
 
                 </div>
 
+                {/* Copyright and privacy */}
+
                 <div className="
-          mt-16 flex flex-wrap
-          items-center justify-between gap-5
-          border-t border-border pt-8
-        ">
+                    mt-16 flex flex-wrap
+                    items-center justify-between gap-5
+                    border-t border-border pt-8
+                ">
 
                     <p className="text-xs text-muted">
                         © {new Date().getFullYear()} {site.name}.
@@ -177,20 +206,22 @@ export default function Footer() {
                     <Link
                         to="/privacy"
                         className="
-              text-xs text-muted
-              hover:text-accent-text
-            "
+                            text-xs text-muted
+                            hover:text-accent-text
+                        "
                     >
                         {t('footer.privacy')}
                     </Link>
 
                 </div>
 
+                {/* Signature */}
+
                 <p className="
-          mt-8 font-mono text-[10px]
-          uppercase tracking-widest
-          text-muted
-        ">
+                    mt-8 font-mono text-[10px]
+                    uppercase tracking-widest
+                    text-muted
+                ">
                     {t('footer.signature')}
                 </p>
 

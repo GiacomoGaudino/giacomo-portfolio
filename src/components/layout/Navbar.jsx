@@ -14,8 +14,9 @@ gsap.registerPlugin(useGSAP)
 
 const navigation = [
     { key: 'work', href: '/#work' },
-    { key: 'services', href: '/#services' },
     { key: 'about', href: '/#about' },
+    { key: 'services', href: '/#services' },
+    { key: 'process', href: '/#process' },
 ]
 
 export default function Navbar() {

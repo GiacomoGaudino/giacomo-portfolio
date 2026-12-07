@@ -7,7 +7,8 @@
         "cta": "Parliamone",
         "openMenu": "Apri menu",
         "closeMenu": "Chiudi menu",
-        "navigation": "Navigazione principale"
+        "navigation": "Navigazione principale",
+        "process": "Come lavoro"
     },
     "hero": {
         "availability": "Disponibile per nuovi progetti",
@@ -137,6 +138,165 @@
                     "Caricamento delle copertine",
                     "Database relazionale"
                 ]
+            }
+        }
+    },
+    "about": {
+        "label": "Chi sono",
+        "heading1": "Curioso per natura.",
+        "heading2": "Developer per scelta.",
+        "intro": "Sono Giacomo, uno sviluppatore web indipendente con una passione per la tecnologia, il design e la risoluzione dei problemi.",
+        "paragraph1": "Il mio approccio unisce la creatività del frontend alla logica del backend, per costruire esperienze digitali curate nell'estetica e solide dal punto di vista tecnico.",
+        "paragraph2": "Credo che un buon sito web debba essere intuitivo, veloce, accessibile e progettato intorno alle esigenze delle persone che lo utilizzano.",
+        "signature": "Sempre curioso. Sempre in evoluzione.",
+        "github": "Scopri il mio codice",
+        "stackTitle": "Il mio stack tecnologico.",
+        "stackDescription": "Tecnologie e strumenti che utilizzo per trasformare le idee in soluzioni digitali.",
+        "groups": {
+            "frontend": "Frontend",
+            "backend": "Backend e database",
+            "tools": "Strumenti di sviluppo"
+        }
+    },
+    "services": {
+        "label": "Servizi",
+        "heading1": "Soluzioni digitali.",
+        "heading2": "Costruite per te.",
+        "description": "Dalla prima presenza online alle applicazioni personalizzate. Soluzioni pensate intorno agli obiettivi della tua attività.",
+        "from": "Da",
+        "month": "/mese",
+        "cta": "Richiedi un preventivo",
+        "disclaimer": "I prezzi indicati sono orientativi. Ogni preventivo viene definito sulla base delle funzionalità, della complessità e delle esigenze specifiche del progetto. Eventuali servizi e costi di terze parti vengono concordati separatamente.",
+        "items": {
+            "landing": {
+                "title": "Landing page",
+                "description": "Una pagina dedicata alla presentazione di un prodotto, di un servizio o all'acquisizione di nuovi contatti. Un design efficace con un obiettivo preciso.",
+                "features": [
+                    "Design personalizzato",
+                    "Layout responsive",
+                    "Call to action mirate",
+                    "Form di contatto",
+                    "SEO di base"
+                ]
+            },
+            "website": {
+                "title": "Siti vetrina",
+                "description": "Un sito professionale che racconta la tua attività, valorizza i tuoi servizi e rende semplice entrare in contatto con te.",
+                "features": [
+                    "Struttura multipagina",
+                    "Design personalizzato",
+                    "Ottimizzazione mobile",
+                    "Navigazione intuitiva",
+                    "SEO di base"
+                ]
+            },
+            "ecommerce": {
+                "title": "E-commerce",
+                "description": "Una soluzione per portare online i tuoi prodotti e offrire ai clienti un'esperienza di acquisto semplice e intuitiva.",
+                "features": [
+                    "Catalogo prodotti",
+                    "Carrello e checkout",
+                    "Integrazione dei pagamenti",
+                    "Gestione degli ordini",
+                    "Design responsive"
+                ]
+            },
+            "webapp": {
+                "title": "Web application",
+                "description": "Applicazioni web personalizzate per gestire attività, organizzare informazioni o digitalizzare processi specifici.",
+                "features": [
+                    "Funzionalità su misura",
+                    "Database relazionale",
+                    "Autenticazione se richiesta",
+                    "Dashboard e gestione dati",
+                    "Architettura modulare"
+                ]
+            },
+            "redesign": {
+                "title": "Restyling",
+                "description": "Rinnova il tuo sito esistente, migliorandone l'identità visiva, la navigazione e l'esperienza utente.",
+                "features": [
+                    "Analisi del sito esistente",
+                    "Rinnovamento grafico",
+                    "Miglioramento dell'usabilità",
+                    "Ottimizzazione responsive",
+                    "Revisione delle performance"
+                ]
+            },
+            "maintenance": {
+                "title": "Manutenzione",
+                "description": "Supporto tecnico continuativo per mantenere il tuo sito aggiornato e funzionante, secondo un piano concordato.",
+                "features": [
+                    "Aggiornamenti programmati",
+                    "Controlli periodici",
+                    "Piccole correzioni concordate",
+                    "Assistenza tecnica di base"
+                ]
+            }
+        }
+    },
+    "process": {
+        "label": "Il mio metodo",
+        "heading1": "Dall'idea.",
+        "heading2": "Alla realtà.",
+        "description": "Un processo di lavoro chiaro e condiviso, dal primo confronto alla pubblicazione del progetto.",
+        "steps": {
+            "discovery": {
+                "title": "Discovery",
+                "description": "Ascolto le tue esigenze, analizziamo gli obiettivi e definiamo insieme funzionalità, budget e tempistiche."
+            },
+            "design": {
+                "title": "Design",
+                "description": "Progetto la struttura, la direzione visiva e l'esperienza utente, condividendo le scelte prima dello sviluppo."
+            },
+            "development": {
+                "title": "Development",
+                "description": "Trasformo il design in un sito funzionante, curando il codice, le funzionalità e la compatibilità tra dispositivi."
+            },
+            "launch": {
+                "title": "Launch",
+                "description": "Verifichiamo il risultato finale, pubblichiamo il progetto e concordiamo l'eventuale assistenza successiva."
+            }
+        }
+    },
+    "faq": {
+        "label": "Domande frequenti",
+        "heading1": "Buono",
+        "heading2": "a sapersi.",
+        "description": "Hai qualche dubbio prima di iniziare? Qui trovi le risposte alle domande più comuni. Per qualsiasi altra esigenza, puoi contattarmi direttamente.",
+        "cta": "Fammi una domanda",
+        "items": {
+            "price": {
+                "question": "Quanto costa realizzare un sito web?",
+                "answer": "Il costo dipende dalla tipologia del sito, dal numero di pagine e dalle funzionalità richieste. I prezzi nella sezione servizi rappresentano una base indicativa. Dopo un primo confronto ti fornirò un preventivo personalizzato."
+            },
+            "timeline": {
+                "question": "Quanto tempo occorre per realizzare un sito?",
+                "answer": "Una landing page può richiedere indicativamente una o due settimane, mentre un sito multipagina o un'applicazione personalizzata richiedono più tempo. Le tempistiche effettive vengono concordate prima dell'inizio del progetto."
+            },
+            "hosting": {
+                "question": "Dominio e hosting sono inclusi?",
+                "answer": "I costi di dominio, hosting ed eventuali servizi esterni vengono valutati separatamente. Posso aiutarti a scegliere una soluzione adeguata e occuparmi della configurazione tecnica."
+            },
+            "content": {
+                "question": "Devo fornire testi e immagini?",
+                "answer": "Possiamo utilizzare i materiali che hai già a disposizione. Se hai bisogno di supporto nella preparazione dei contenuti, possiamo definire questa attività nel preventivo."
+            },
+            "maintenance": {
+                "question": "Offri assistenza dopo la pubblicazione?",
+                "answer": "Sì. È possibile concordare un piano di manutenzione periodica oppure richiedere interventi specifici. Le attività incluse vengono definite in anticipo."
+            },
+            "ownership": {
+                "question": "Il sito sarà di mia proprietà?",
+                "answer": "Le condizioni di consegna del codice, la proprietà dei contenuti, le licenze e gli accessi vengono definiti chiaramente nel contratto prima dell'inizio dei lavori."
+            },
+            "seo": {
+                "question": "Il sito sarà ottimizzato per Google?",
+                "answer": "Prevedo una struttura tecnica SEO di base, comprendente metadati, struttura semantica e ottimizzazione mobile. Eventuali strategie SEO avanzate vengono valutate separatamente. Nessun posizionamento specifico può essere garantito."
+            },
+            "remote": {
+                "question": "Possiamo lavorare insieme a distanza?",
+                "answer": "Certamente. Possiamo organizzare il progetto da remoto attraverso videocall, email e strumenti di comunicazione online, indipendentemente dalla tua posizione geografica."
             }
         }
     }

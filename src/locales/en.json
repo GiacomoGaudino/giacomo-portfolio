@@ -7,7 +7,8 @@
         "cta": "Let's talk",
         "openMenu": "Open menu",
         "closeMenu": "Close menu",
-        "navigation": "Main navigation"
+        "navigation": "Main navigation",
+        "process": "Process"
     },
     "hero": {
         "availability": "Available for new projects",
@@ -137,6 +138,165 @@
                     "Book cover uploads",
                     "Relational database"
                 ]
+            }
+        }
+    },
+    "about": {
+        "label": "About me",
+        "heading1": "Curious by nature.",
+        "heading2": "Developer by choice.",
+        "intro": "I'm Giacomo, an independent web developer with a passion for technology, design and problem-solving.",
+        "paragraph1": "My approach combines frontend creativity with backend logic to build digital experiences that are both visually engaging and technically sound.",
+        "paragraph2": "I believe that good websites should be intuitive, fast, accessible and built around the needs of the people who use them.",
+        "signature": "Always curious. Always evolving.",
+        "github": "Explore my code",
+        "stackTitle": "My technology stack.",
+        "stackDescription": "The technologies and tools I use to turn ideas into digital solutions.",
+        "groups": {
+            "frontend": "Frontend",
+            "backend": "Backend & databases",
+            "tools": "Development tools"
+        }
+    },
+    "services": {
+        "label": "Services",
+        "heading1": "Digital solutions.",
+        "heading2": "Built around you.",
+        "description": "From establishing your online presence to building custom applications. Digital solutions tailored to your business goals.",
+        "from": "From",
+        "month": "/mo",
+        "cta": "Request a quote",
+        "disclaimer": "All listed prices are indicative starting rates. Each quote is tailored to the project's functionality, complexity and specific requirements. Third-party services and associated costs are agreed separately.",
+        "items": {
+            "landing": {
+                "title": "Landing pages",
+                "description": "A dedicated page designed to showcase a product, promote a service or generate new leads. Purposeful design with a clear objective.",
+                "features": [
+                    "Custom design",
+                    "Responsive layout",
+                    "Focused calls to action",
+                    "Contact form",
+                    "Basic SEO"
+                ]
+            },
+            "website": {
+                "title": "Business websites",
+                "description": "A professional website that introduces your business, showcases your services and makes it easy for customers to get in touch.",
+                "features": [
+                    "Multi-page structure",
+                    "Custom design",
+                    "Mobile optimization",
+                    "Intuitive navigation",
+                    "Basic SEO"
+                ]
+            },
+            "ecommerce": {
+                "title": "E-commerce",
+                "description": "A solution for bringing your products online and providing customers with a straightforward, intuitive shopping experience.",
+                "features": [
+                    "Product catalog",
+                    "Shopping cart and checkout",
+                    "Payment integration",
+                    "Order management",
+                    "Responsive design"
+                ]
+            },
+            "webapp": {
+                "title": "Web applications",
+                "description": "Custom web applications designed to manage tasks, organize information or streamline specific business processes.",
+                "features": [
+                    "Tailored functionality",
+                    "Relational database",
+                    "Authentication where required",
+                    "Dashboard and data management",
+                    "Modular architecture"
+                ]
+            },
+            "redesign": {
+                "title": "Website redesign",
+                "description": "Give your existing website a fresh identity by improving its visual design, navigation and overall user experience.",
+                "features": [
+                    "Existing website review",
+                    "Visual redesign",
+                    "Usability improvements",
+                    "Responsive optimization",
+                    "Performance review"
+                ]
+            },
+            "maintenance": {
+                "title": "Website care",
+                "description": "Ongoing technical support to keep your website updated and functional, based on an agreed maintenance plan.",
+                "features": [
+                    "Scheduled updates",
+                    "Periodic checks",
+                    "Agreed minor adjustments",
+                    "Basic technical support"
+                ]
+            }
+        }
+    },
+    "process": {
+        "label": "My process",
+        "heading1": "From idea.",
+        "heading2": "To reality.",
+        "description": "A clear and collaborative workflow, from our first conversation to the launch of your project.",
+        "steps": {
+            "discovery": {
+                "title": "Discovery",
+                "description": "We discuss your requirements, identify your goals and agree on functionality, budget and timelines."
+            },
+            "design": {
+                "title": "Design",
+                "description": "I develop the structure, visual direction and user experience, sharing key decisions before development begins."
+            },
+            "development": {
+                "title": "Development",
+                "description": "I turn the design into a working website, focusing on code quality, functionality and cross-device compatibility."
+            },
+            "launch": {
+                "title": "Launch",
+                "description": "We review the final result, publish the project and agree on any ongoing support you may need."
+            }
+        }
+    },
+    "faq": {
+        "label": "Frequently asked questions",
+        "heading1": "Good",
+        "heading2": "to know.",
+        "description": "Have a few questions before getting started? Here are answers to some common ones. For anything else, feel free to contact me directly.",
+        "cta": "Ask me a question",
+        "items": {
+            "price": {
+                "question": "How much does a website cost?",
+                "answer": "The cost depends on the type of website, the number of pages and the required functionality. The prices in the services section are indicative starting rates. After an initial discussion, I'll provide a personalized quote."
+            },
+            "timeline": {
+                "question": "How long does it take to build a website?",
+                "answer": "A landing page may take approximately one to two weeks, while multi-page websites and custom applications require more time. The actual timeline is agreed before the project begins."
+            },
+            "hosting": {
+                "question": "Are domain registration and hosting included?",
+                "answer": "Domain registration, hosting and any external services are evaluated separately. I can help you choose a suitable solution and take care of the technical setup."
+            },
+            "content": {
+                "question": "Do I need to provide text and images?",
+                "answer": "We can work with the materials you already have. If you need assistance preparing content, this can be discussed and included in the project quote."
+            },
+            "maintenance": {
+                "question": "Do you offer support after launch?",
+                "answer": "Yes. We can arrange an ongoing maintenance plan or individual technical interventions. The scope of support is agreed in advance."
+            },
+            "ownership": {
+                "question": "Will I own my website?",
+                "answer": "Source code delivery, content ownership, licenses and access arrangements are clearly defined in the agreement before work begins."
+            },
+            "seo": {
+                "question": "Will my website be optimized for Google?",
+                "answer": "I include a basic technical SEO foundation, covering metadata, semantic structure and mobile optimization. Advanced SEO strategies can be discussed separately. Specific search rankings cannot be guaranteed."
+            },
+            "remote": {
+                "question": "Can we work together remotely?",
+                "answer": "Absolutely. We can manage the entire project remotely through video calls, email and online communication tools, regardless of your location."
             }
         }
     }

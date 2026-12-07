@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", sans-serif;
+
+  --background: #101010;
+  --surface: #1c1c1e;
+  --foreground: #f5f5ef;
+  --muted: #909090;
+  --accent: #c6f85d;
+  --accent-text: #c6f85d;
+  --accent-foreground: #101010;
+  --border: #303030;
+
+  --container-width: 1440px;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #f5f5ef;
+  --surface: #ffffff;
+  --foreground: #101010;
+  --muted: #656565;
+  --accent: #c6f85d;
+  --accent-text: #446500;
+  --accent-foreground: #101010;
+  --border: #deded5;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
